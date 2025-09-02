@@ -1,0 +1,5685 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: github trends & product hunt 订阅
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: opsworld30/lark_notify:0.0.1@2d5bc6814b8fe17417c6205233ed329c989c22075dba4c1ad7b1e6f66d1abcb1
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tavily:0.0.5@7f277f7a63e36b1b3e9ed53e55daab0b281599d14902664bade86215f5374f06
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/firecrawl:0.0.3@02f037a6e82c44103d3604456f8e57b5516464183344f32d74eec3f82d6036b0
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai:0.1.0@539dc0dde8ecaa84e61b8eeb154c3bb7fbc9caa80afd83763dd5860a725d2742
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/siliconflow:0.0.20@a0297ff9ba92d57b12efa51dad87bbf68f6556979d2f32ed15fc833a3a1f4f39
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: stvlynn/rsshub:0.0.2@a3cc709640ed9c59b24a36cf45f1250ebaaf018fe265bd2d94de5d47939eb21a
+kind: app
+version: 0.3.1
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: 1754883918001-source-1754894365500-target
+      selected: false
+      source: '1754883918001'
+      sourceHandle: source
+      target: '1754894365500'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: tool
+      id: 1739247873118-source-1754896636343-target
+      selected: false
+      source: '1739247873118'
+      sourceHandle: source
+      target: '1754896636343'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1754896636343-source-1739247876689-target
+      selected: false
+      source: '1754896636343'
+      sourceHandle: source
+      target: '1739247876689'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1754900283785-source-1754900772997-target
+      selected: false
+      source: '1754900283785'
+      sourceHandle: source
+      target: '1754900772997'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 1754900772997-source-1754901211621-target
+      selected: false
+      source: '1754900772997'
+      sourceHandle: source
+      target: '1754901211621'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1754901211621'
+        sourceType: iteration-start
+        targetType: code
+      id: 1754901211621start-source-1754901221867-target
+      selected: false
+      source: 1754901211621start
+      sourceHandle: source
+      target: '1754901221867'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1754901211621'
+        sourceType: code
+        targetType: tool
+      id: 1754901221867-source-1754901752863-target
+      selected: false
+      source: '1754901221867'
+      sourceHandle: source
+      target: '1754901752863'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: template-transform
+      id: 1754901211621-source-1754901848424-target
+      selected: false
+      source: '1754901211621'
+      sourceHandle: source
+      target: '1754901848424'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1754901211621'
+        sourceType: tool
+        targetType: llm
+      id: 1754901752863-source-1754902535648-target
+      selected: false
+      source: '1754901752863'
+      sourceHandle: source
+      target: '1754902535648'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1754901211621'
+        sourceType: llm
+        targetType: code
+      id: 1754902535648-source-1754901927324-target
+      selected: false
+      source: '1754902535648'
+      sourceHandle: source
+      target: '1754901927324'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInLoop: false
+        sourceType: template-transform
+        targetType: tool
+      id: 1754901848424-source-17549035069060-target
+      selected: false
+      source: '1754901848424'
+      sourceHandle: source
+      target: '17549035069060'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: end
+      id: 17549035069060-source-1739248558398-target
+      selected: false
+      source: '17549035069060'
+      sourceHandle: source
+      target: '1739248558398'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1739247876689-source-1754907888977-target
+      selected: false
+      source: '1739247876689'
+      sourceHandle: source
+      target: '1754907888977'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1739247876689-source-1754907918686-target
+      selected: false
+      source: '1739247876689'
+      sourceHandle: source
+      target: '1754907918686'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 1754963331337-source-1754904152328-target
+      selected: false
+      source: '1754963331337'
+      sourceHandle: source
+      target: '1754904152328'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1739247876689-source-1754963331337-target
+      selected: false
+      source: '1739247876689'
+      sourceHandle: source
+      target: '1754963331337'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1754904152328-source-1754988690702-target
+      selected: false
+      source: '1754904152328'
+      sourceHandle: source
+      target: '1754988690702'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1754901211621'
+        sourceType: iteration-start
+        targetType: code
+      id: 1754988760109start-source-1754988760109017549887601100-target
+      selected: false
+      source: 1754988760109start
+      sourceHandle: source
+      target: '1754988760109017549887601100'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1754901211621'
+        sourceType: llm
+        targetType: code
+      id: 1754988760109017549887601103-source-1754988760109017549887601102-target
+      selected: false
+      source: '1754988760109017549887601103'
+      sourceHandle: source
+      target: '1754988760109017549887601102'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 1754988690702-source-17549887601090-target
+      selected: false
+      source: '1754988690702'
+      sourceHandle: source
+      target: '17549887601090'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: iteration
+        targetType: template-transform
+      id: 17549887601090-source-17549893117270-target
+      selected: false
+      source: '17549887601090'
+      sourceHandle: source
+      target: '17549893117270'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: template-transform
+        targetType: tool
+      id: 17549893117270-source-17549893241650-target
+      selected: false
+      source: '17549893117270'
+      sourceHandle: source
+      target: '17549893241650'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1739247876689-source-17549911961431-target
+      source: '1739247876689'
+      sourceHandle: source
+      target: '17549911961431'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 17549911961431-source-17549911961430-target
+      source: '17549911961431'
+      sourceHandle: source
+      target: '17549911961430'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: 17549911961430-source-17549920999540-target
+      source: '17549911961430'
+      sourceHandle: source
+      target: '17549920999540'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1754907888977-source-1754992255415-target
+      selected: false
+      source: '1754907888977'
+      sourceHandle: source
+      target: '1754992255415'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1754992255415-source-1755047636509-target
+      selected: false
+      source: '1754992255415'
+      sourceHandle: source
+      target: '1755047636509'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: end
+      id: 1755047636509-true-1755047655320-target
+      selected: false
+      source: '1755047636509'
+      sourceHandle: 'true'
+      target: '1755047655320'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: 1755047636509-false-1755047697268-target
+      selected: false
+      source: '1755047636509'
+      sourceHandle: 'false'
+      target: '1755047697268'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1755047697268-source-1755048196883-target
+      selected: false
+      source: '1755047697268'
+      sourceHandle: source
+      target: '1755048196883'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: end
+      id: 1755048196883-source-1755047655320-target
+      selected: false
+      source: '1755048196883'
+      sourceHandle: source
+      target: '1755047655320'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1754907918686-source-17550483921350-target
+      source: '1754907918686'
+      sourceHandle: source
+      target: '17550483921350'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 17550483921350-source-17550484145400-target
+      source: '17550483921350'
+      sourceHandle: source
+      target: '17550484145400'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: 17550484145400-false-17550484371690-target
+      source: '17550484145400'
+      sourceHandle: 'false'
+      target: '17550484371690'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: end
+      id: 17550484145400-true-1755048470358-target
+      source: '17550484145400'
+      sourceHandle: 'true'
+      target: '1755048470358'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: end
+      id: 17550484536700-source-1755048470358-target
+      source: '17550484536700'
+      sourceHandle: source
+      target: '1755048470358'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 17550484371690-source-1755049190524-target
+      source: '17550484371690'
+      sourceHandle: source
+      target: '1755049190524'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: 1755049190524-source-17550484536700-target
+      source: '1755049190524'
+      sourceHandle: source
+      target: '17550484536700'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1739247876689-source-1755050084810-target
+      source: '1739247876689'
+      sourceHandle: source
+      target: '1755050084810'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 1755050084810-source-1754900283785-target
+      source: '1755050084810'
+      sourceHandle: source
+      target: '1754900283785'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1739247876689-source-1755052091410-target
+      source: '1739247876689'
+      sourceHandle: source
+      target: '1755052091410'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 1755052091410-source-1754883918001-target
+      source: '1755052091410'
+      sourceHandle: source
+      target: '1754883918001'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '17549887601090'
+        sourceType: code
+        targetType: tool
+      id: 1754988760109017549887601100-source-1755052822301-target
+      source: '1754988760109017549887601100'
+      sourceHandle: source
+      target: '1755052822301'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '17549887601090'
+        sourceType: tool
+        targetType: llm
+      id: 1755052822301-source-1754988760109017549887601103-target
+      source: '1755052822301'
+      sourceHandle: source
+      target: '1754988760109017549887601103'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: end
+      id: 1754894365500-source-1755054587446-target
+      source: '1754894365500'
+      sourceHandle: source
+      target: '1755054587446'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: end
+      id: 17549893241650-source-1755054595068-target
+      source: '17549893241650'
+      sourceHandle: source
+      target: '1755054595068'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: end
+      id: 17549920999540-source-1755054603014-target
+      source: '17549920999540'
+      sourceHandle: source
+      target: '1755054603014'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables: []
+      height: 53
+      id: '1739247873118'
+      position:
+        x: 30
+        y: 361.5
+      positionAbsolute:
+        x: 30
+        y: 361.5
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        code: "from datetime import datetime, timedelta\n\ndef main() -> dict:\n \
+          \   yesterday = datetime.now() - timedelta(days=1)\n    return {\n     \
+          \   \"result\": yesterday.strftime(\"%Y/%m/%d\")\n    }"
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 昨天日期
+        type: code
+        variables: []
+      height: 53
+      id: '1739247876689'
+      position:
+        x: 696
+        y: 361.5
+      positionAbsolute:
+        x: 696
+        y: 361.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: ''
+        outputs: []
+        selected: false
+        title: 结束
+        type: end
+      height: 53
+      id: '1739248558398'
+      position:
+        x: 4363
+        y: 361.5
+      positionAbsolute:
+        x: 4363
+        y: 361.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The URL of the website to scrape and extract data from.
+            ja_JP: The URL of the website to scrape and extract data from.
+            pt_BR: The URL of the website to scrape and extract data from.
+            zh_Hans: 要抓取并提取数据的网站URL。
+          label:
+            en_US: URL to scrape
+            ja_JP: URL to scrape
+            pt_BR: URL to scrape
+            zh_Hans: 要抓取的URL
+          llm_description: The URL of the website that needs to be crawled. This is
+            a required parameter.
+          max: null
+          min: null
+          name: url
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Formats to include in the output. Available options: markdown,
+              html, rawHtml, links, screenshot, extract, screenshot@fullPage'
+            ja_JP: 'Formats to include in the output. Available options: markdown,
+              html, rawHtml, links, screenshot, extract, screenshot@fullPage'
+            pt_BR: 'Formats to include in the output. Available options: markdown,
+              html, rawHtml, links, screenshot, extract, screenshot@fullPage'
+            zh_Hans: '输出中应包含的格式。可以填入: markdown, html, rawHtml, links, screenshot,
+              extract, screenshot@fullPage'
+          label:
+            en_US: Formats
+            ja_JP: Formats
+            pt_BR: Formats
+            zh_Hans: 结果的格式
+          llm_description: ''
+          max: null
+          min: null
+          name: formats
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: 0
+          form: form
+          human_description:
+            en_US: Only return the main content of the page excluding headers, navs,
+              footers, etc.
+            ja_JP: Only return the main content of the page excluding headers, navs,
+              footers, etc.
+            pt_BR: Only return the main content of the page excluding headers, navs,
+              footers, etc.
+            zh_Hans: 只返回页面的主要内容，不包括头部、导航栏、尾部等。
+          label:
+            en_US: only Main Content
+            ja_JP: only Main Content
+            pt_BR: only Main Content
+            zh_Hans: 仅抓取主要内容
+          llm_description: ''
+          max: null
+          min: null
+          name: onlyMainContent
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Only include tags, classes and ids from the page in the final
+              output. Use comma separated values. Example: script, .ad, #footer'
+            ja_JP: 'Only include tags, classes and ids from the page in the final
+              output. Use comma separated values. Example: script, .ad, #footer'
+            pt_BR: 'Only include tags, classes and ids from the page in the final
+              output. Use comma separated values. Example: script, .ad, #footer'
+            zh_Hans: '仅在最终输出中包含HTML页面的这些标签，可以通过标签名、类或ID来设定，使用逗号分隔值。示例：script, .ad,
+              #footer'
+          label:
+            en_US: Include Tags
+            ja_JP: Include Tags
+            pt_BR: Include Tags
+            zh_Hans: 仅抓取这些标签
+          llm_description: ''
+          max: null
+          min: null
+          name: includeTags
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Tags, classes and ids to remove from the page. Use comma separated
+              values. Example: script, .ad, #footer
+
+              '
+            ja_JP: 'Tags, classes and ids to remove from the page. Use comma separated
+              values. Example: script, .ad, #footer
+
+              '
+            pt_BR: 'Tags, classes and ids to remove from the page. Use comma separated
+              values. Example: script, .ad, #footer
+
+              '
+            zh_Hans: '要在最终输出中移除HTML页面的这些标签，可以通过标签名、类或ID来设定，使用逗号分隔值。示例：script, .ad,
+              #footer
+
+              '
+          label:
+            en_US: Exclude Tags
+            ja_JP: Exclude Tags
+            pt_BR: Exclude Tags
+            zh_Hans: 要移除这些标签
+          llm_description: ''
+          max: null
+          min: null
+          name: excludeTags
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Headers to send with the request. Can be used to send cookies,
+              user-agent, etc. Example: {"cookies": "testcookies"}'
+            ja_JP: 'Headers to send with the request. Can be used to send cookies,
+              user-agent, etc. Example: {"cookies": "testcookies"}'
+            pt_BR: 'Headers to send with the request. Can be used to send cookies,
+              user-agent, etc. Example: {"cookies": "testcookies"}'
+            zh_Hans: '随请求发送的头部。可以用来发送cookies、用户代理等。示例：{"cookies": "testcookies"}'
+          label:
+            en_US: headers
+            ja_JP: headers
+            pt_BR: headers
+            zh_Hans: 请求头
+          llm_description: ''
+          max: null
+          min: null
+          name: headers
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: 0
+          form: form
+          human_description:
+            en_US: Wait x amount of milliseconds for the page to load to fetch content.
+            ja_JP: Wait x amount of milliseconds for the page to load to fetch content.
+            pt_BR: Wait x amount of milliseconds for the page to load to fetch content.
+            zh_Hans: 等待x毫秒以使页面加载并获取内容。
+          label:
+            en_US: wait For
+            ja_JP: wait For
+            pt_BR: wait For
+            zh_Hans: 等待时间
+          llm_description: ''
+          max: null
+          min: 0
+          name: waitFor
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: 30000
+          form: form
+          human_description:
+            en_US: Timeout in milliseconds for the request.
+            ja_JP: Timeout in milliseconds for the request.
+            pt_BR: Timeout in milliseconds for the request.
+            zh_Hans: 请求的超时时间（以毫秒为单位）。
+          label:
+            en_US: Timeout
+            ja_JP: Timeout
+            pt_BR: Timeout
+            zh_Hans: Timeout
+          llm_description: ''
+          max: null
+          min: 0
+          name: timeout
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: "The schema for the data to be extracted. Example: {\n    \"type\"\
+              : \"object\",\n    \"properties\": {\"company_mission\": {\"type\":\
+              \ \"string\"}},\n    \"required\": [\"company_mission\"]\n}\n"
+            ja_JP: "The schema for the data to be extracted. Example: {\n    \"type\"\
+              : \"object\",\n    \"properties\": {\"company_mission\": {\"type\":\
+              \ \"string\"}},\n    \"required\": [\"company_mission\"]\n}\n"
+            pt_BR: "The schema for the data to be extracted. Example: {\n    \"type\"\
+              : \"object\",\n    \"properties\": {\"company_mission\": {\"type\":\
+              \ \"string\"}},\n    \"required\": [\"company_mission\"]\n}\n"
+            zh_Hans: "使用该结构去提取，示例：{\n     \"type\": \"object\",\n     \"properties\"\
+              : {\"company_mission\": {\"type\": \"string\"}},\n     \"required\"\
+              : [\"company_mission\"]\n }\n"
+          label:
+            en_US: Extractor Schema
+            ja_JP: Extractor Schema
+            pt_BR: Extractor Schema
+            zh_Hans: 提取时的结构
+          llm_description: ''
+          max: null
+          min: null
+          name: schema
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: The system prompt to use for the extraction.
+            ja_JP: The system prompt to use for the extraction.
+            pt_BR: The system prompt to use for the extraction.
+            zh_Hans: 用于提取的系统提示。
+          label:
+            en_US: Extractor System Prompt
+            ja_JP: Extractor System Prompt
+            pt_BR: Extractor System Prompt
+            zh_Hans: 提取时的系统提示词
+          llm_description: ''
+          max: null
+          min: null
+          name: systemPrompt
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: The prompt to use for the extraction without a schema.
+            ja_JP: The prompt to use for the extraction without a schema.
+            pt_BR: The prompt to use for the extraction without a schema.
+            zh_Hans: 用于无schema时提取的提示词
+          label:
+            en_US: Extractor Prompt
+            ja_JP: Extractor Prompt
+            pt_BR: Extractor Prompt
+            zh_Hans: 提取时的提示词
+          llm_description: ''
+          max: null
+          min: null
+          name: prompt
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          excludeTags: ''
+          formats: ''
+          headers: ''
+          includeTags: ''
+          onlyMainContent: ''
+          prompt: ''
+          schema: ''
+          systemPrompt: ''
+          timeout: ''
+          url: ''
+          waitFor: ''
+        provider_id: langgenius/firecrawl/firecrawl
+        provider_name: langgenius/firecrawl/firecrawl
+        provider_type: builtin
+        selected: false
+        title: 单页面抓取
+        tool_configurations:
+          excludeTags:
+            type: mixed
+            value: null
+          formats:
+            type: mixed
+            value: markdown
+          headers:
+            type: mixed
+            value: null
+          includeTags:
+            type: mixed
+            value: article
+          onlyMainContent:
+            type: constant
+            value: true
+          prompt:
+            type: mixed
+            value: null
+          schema:
+            type: mixed
+            value: null
+          systemPrompt:
+            type: mixed
+            value: null
+          timeout:
+            type: constant
+            value: 30000
+          waitFor:
+            type: constant
+            value: 0
+        tool_description: 将任何网址转换为干净的数据。
+        tool_label: 单页面抓取
+        tool_name: scrape
+        tool_node_version: '2'
+        tool_parameters:
+          url:
+            type: mixed
+            value: https://github.com/trending?since=daily
+        type: tool
+      height: 323
+      id: '1755052091410'
+      position:
+        x: 1029
+        y: 879.5
+      positionAbsolute:
+        x: 1029
+        y: 879.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-ai/DeepSeek-V3
+          provider: langgenius/siliconflow/siliconflow
+        prompt_template:
+        - id: 5255a715-6e1e-4ea2-b748-39d486f10bff
+          role: system
+          text: "```xml\n<instruction>\n为了完成这个任务，你需要用Markdown格式编写关于Github趋势信息的中文简讯。请按照以下步骤进行：\n\
+            \n1. 根据提供的Github仓库信息，将每个仓库的名称、链接和描述按照Markdown格式整理成列表形式。每个仓库的信息应该包含以下部分：\n\
+            \    \n    - 使用双星号（ ** ）将仓库名称标记为粗体。\n    - 将仓库链接放在仓库名称后方的括号内，将其转化为Markdown格式的超链接。\n\
+            \    - 在仓库链接后面，添加冒号（:）和一个空格，然后写下仓库的描述。\n\n2. 将所有仓库的信息按照以上格式组织成一个列表，每个仓库的信息占据一行，序号从1开始。\n\
+            \n3. 在描述完所有仓库后，确保没有包含任何XML标签，例如 `<output>` ， `<input>` 等。\n\n4. 项目描述使用中文。\n\
+            \n请注意：\n\n- 请确认无论是在Markdown的链接部分还是描述部分，都没有插入任何不必要的字符或格式，从而影响链接的打开或者文字的显示。\n\
+            - 不需要再手动添加 `<output>` 或 `<input>` 等标签。传输时将会自动添加。\n\n</instruction>\n<example>\n\
+            如果你收到如下Github信息：\n\n1. 仓库名称：仓库1，链接：url1，描述：仓库1描述。\n2. 仓库名称：仓库2，链接：url2，描述：仓库2描述。\n\
+            \n生成的Markdown简讯应该是这样：\n\n1. [**仓库1**](url1): 仓库1描述。\n2. [**仓库2**](url2):\
+            \ 仓库2描述。\n\n再举一个例子，如果你收到如下Github信息：\n\n1. 仓库名称：react，链接：https://github.com/facebook/react，描述：一个用于构建用户界面的JavaScript库。\n\
+            2. 仓库名称：vue，链接：https://github.com/vuejs/vue，描述：渐进式 JavaScript 框架。\n\n\
+            生成的Markdown简讯应该是这样：\n\n1. [**react**](https://github.com/facebook/react):\
+            \ 一个用于构建用户界面的JavaScript库。\n2. [**vue**](https://github.com/vuejs/vue):\
+            \ 渐进式JavaScript框架。\n</example>\n```"
+        - id: ea309d74-8232-4049-a538-9911da5310b0
+          role: user
+          text: '{{#1755052091410.text#}}'
+        selected: false
+        title: LLM 3
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 89
+      id: '1754883918001'
+      position:
+        x: 1362
+        y: 879.5
+      positionAbsolute:
+        x: 1362
+        y: 879.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The webhook URL or key for the Lark bot. You can input either a
+              complete webhook URL or just the webhook key.
+            ja_JP: Larkボットのwebhook URLまたはキー。完全なwebhook URLまたはwebhookキーのみを入力できます。
+            pt_BR: URL ou chave do webhook para o bot do Lark. Você pode inserir a
+              URL completa do webhook ou apenas a chave do webhook.
+            zh_Hans: 飞书机器人的webhook地址或key。您可以输入完整webhook地址或仅webhook的key。
+          label:
+            en_US: Webhook URL/Key
+            ja_JP: Webhook URL/キー
+            pt_BR: URL/Chave do Webhook
+            zh_Hans: Webhook地址/Key
+          llm_description: The webhook URL or key for the Lark bot.
+          max: null
+          min: null
+          name: webhook
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 'The text content to be displayed in the card message. Supports
+              basic markdown: **bold**, *italic*, [link](url), bullet points with
+              -, and @everyone with <at id=all></at>.'
+            ja_JP: カードメッセージに表示するテキスト内容。基本的なmarkdown形式をサポート：**太字**、*斜体*、[リンク](url)、-
+              による箇条書き、<at id=all></at> による全員メンション。
+            pt_BR: 'O conteúdo de texto a ser exibido na mensagem do cartão. Suporta
+              markdown básico: **negrito**, *itálico*, [link](url), marcadores com
+              -, e mencionar todos com <at id=all></at>.'
+            zh_Hans: 要在卡片消息中显示的文本内容。支持基本的 markdown 格式：**粗体**、*斜体*、[链接](url)、以 - 开头的列表，以及使用
+              <at id=all></at> 来@所有人。
+          label:
+            en_US: Card Content
+            ja_JP: カード内容
+            pt_BR: Conteúdo do Cartão
+            zh_Hans: 卡片内容
+          llm_description: The text content that will be displayed in the card message,
+            supports basic markdown formatting including @everyone.
+          max: null
+          min: null
+          name: card_content
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: Optional title for the card message.
+            ja_JP: カードメッセージのオプションタイトル。
+            pt_BR: Título opcional para a mensagem do cartão.
+            zh_Hans: 卡片消息的可选标题。
+          label:
+            en_US: Card Title
+            ja_JP: カードタイトル
+            pt_BR: Título do Cartão
+            zh_Hans: 卡片标题
+          llm_description: Optional title to be displayed at the top of the card.
+          max: null
+          min: null
+          name: title
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: info
+          form: form
+          human_description:
+            en_US: Card message type (info/warning/success/error)
+            ja_JP: カードメッセージタイプ（情報/警告/成功/エラー）
+            pt_BR: Tipo de mensagem de cartão (informação/aviso/sucesso/erro)
+            zh_Hans: 卡片消息类型（信息/警告/成功/错误）
+          label:
+            en_US: Card Type
+            ja_JP: カードタイプ
+            pt_BR: Tipo do Cartão
+            zh_Hans: 卡片类型
+          llm_description: ''
+          max: null
+          min: null
+          name: card_type
+          options:
+          - icon: ''
+            label:
+              en_US: Information
+              ja_JP: 情報
+              pt_BR: Informação
+              zh_Hans: 信息
+            value: info
+          - icon: ''
+            label:
+              en_US: Warning
+              ja_JP: 警告
+              pt_BR: Aviso
+              zh_Hans: 警告
+            value: warning
+          - icon: ''
+            label:
+              en_US: Success
+              ja_JP: 成功
+              pt_BR: Sucesso
+              zh_Hans: 成功
+            value: success
+          - icon: ''
+            label:
+              en_US: Error
+              ja_JP: エラー
+              pt_BR: Erro
+              zh_Hans: 错误
+            value: error
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: 1
+          form: form
+          human_description:
+            en_US: Show message timestamp (optional)
+            ja_JP: メッセージのタイムスタンプを表示（オプション）
+            pt_BR: Mostrar timestamp da mensagem (opcional)
+            zh_Hans: 显示消息时间戳（可选）
+          label:
+            en_US: Show Time
+            ja_JP: 時間を表示
+            pt_BR: Mostrar Tempo
+            zh_Hans: 显示时间
+          llm_description: ''
+          max: null
+          min: null
+          name: show_time
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        params:
+          card_content: ''
+          card_type: ''
+          show_time: ''
+          title: ''
+          webhook: ''
+        provider_id: opsworld30/lark_notify/lark_notify
+        provider_name: opsworld30/lark_notify/lark_notify
+        provider_type: builtin
+        selected: false
+        title: Github Trending
+        tool_configurations:
+          card_type:
+            type: constant
+            value: info
+          show_time:
+            type: constant
+            value: true
+        tool_description: 发送交互式卡片消息到飞书群聊，支持自定义样式。
+        tool_label: 飞书卡片消息
+        tool_name: lark_card
+        tool_node_version: '2'
+        tool_parameters:
+          card_content:
+            type: mixed
+            value: '{{#1754883918001.text#}}'
+          title:
+            type: mixed
+            value: Github Trending
+          webhook:
+            type: mixed
+            value: https://open.feishu.cn/open-apis/bot/v2/hook/2995e149-9152-4309-bae6-5c7e1d803540
+        type: tool
+      height: 115
+      id: '1754894365500'
+      position:
+        x: 1695
+        y: 848.5
+      positionAbsolute:
+        x: 1695
+        y: 848.5
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The URL of the website to scrape and extract data from.
+            ja_JP: The URL of the website to scrape and extract data from.
+            pt_BR: The URL of the website to scrape and extract data from.
+            zh_Hans: 要抓取并提取数据的网站URL。
+          label:
+            en_US: URL to scrape
+            ja_JP: URL to scrape
+            pt_BR: URL to scrape
+            zh_Hans: 要抓取的URL
+          llm_description: The URL of the website that needs to be crawled. This is
+            a required parameter.
+          max: null
+          min: null
+          name: url
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Formats to include in the output. Available options: markdown,
+              html, rawHtml, links, screenshot, extract, screenshot@fullPage'
+            ja_JP: 'Formats to include in the output. Available options: markdown,
+              html, rawHtml, links, screenshot, extract, screenshot@fullPage'
+            pt_BR: 'Formats to include in the output. Available options: markdown,
+              html, rawHtml, links, screenshot, extract, screenshot@fullPage'
+            zh_Hans: '输出中应包含的格式。可以填入: markdown, html, rawHtml, links, screenshot,
+              extract, screenshot@fullPage'
+          label:
+            en_US: Formats
+            ja_JP: Formats
+            pt_BR: Formats
+            zh_Hans: 结果的格式
+          llm_description: ''
+          max: null
+          min: null
+          name: formats
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: 0
+          form: form
+          human_description:
+            en_US: Only return the main content of the page excluding headers, navs,
+              footers, etc.
+            ja_JP: Only return the main content of the page excluding headers, navs,
+              footers, etc.
+            pt_BR: Only return the main content of the page excluding headers, navs,
+              footers, etc.
+            zh_Hans: 只返回页面的主要内容，不包括头部、导航栏、尾部等。
+          label:
+            en_US: only Main Content
+            ja_JP: only Main Content
+            pt_BR: only Main Content
+            zh_Hans: 仅抓取主要内容
+          llm_description: ''
+          max: null
+          min: null
+          name: onlyMainContent
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Only include tags, classes and ids from the page in the final
+              output. Use comma separated values. Example: script, .ad, #footer'
+            ja_JP: 'Only include tags, classes and ids from the page in the final
+              output. Use comma separated values. Example: script, .ad, #footer'
+            pt_BR: 'Only include tags, classes and ids from the page in the final
+              output. Use comma separated values. Example: script, .ad, #footer'
+            zh_Hans: '仅在最终输出中包含HTML页面的这些标签，可以通过标签名、类或ID来设定，使用逗号分隔值。示例：script, .ad,
+              #footer'
+          label:
+            en_US: Include Tags
+            ja_JP: Include Tags
+            pt_BR: Include Tags
+            zh_Hans: 仅抓取这些标签
+          llm_description: ''
+          max: null
+          min: null
+          name: includeTags
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Tags, classes and ids to remove from the page. Use comma separated
+              values. Example: script, .ad, #footer
+
+              '
+            ja_JP: 'Tags, classes and ids to remove from the page. Use comma separated
+              values. Example: script, .ad, #footer
+
+              '
+            pt_BR: 'Tags, classes and ids to remove from the page. Use comma separated
+              values. Example: script, .ad, #footer
+
+              '
+            zh_Hans: '要在最终输出中移除HTML页面的这些标签，可以通过标签名、类或ID来设定，使用逗号分隔值。示例：script, .ad,
+              #footer
+
+              '
+          label:
+            en_US: Exclude Tags
+            ja_JP: Exclude Tags
+            pt_BR: Exclude Tags
+            zh_Hans: 要移除这些标签
+          llm_description: ''
+          max: null
+          min: null
+          name: excludeTags
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Headers to send with the request. Can be used to send cookies,
+              user-agent, etc. Example: {"cookies": "testcookies"}'
+            ja_JP: 'Headers to send with the request. Can be used to send cookies,
+              user-agent, etc. Example: {"cookies": "testcookies"}'
+            pt_BR: 'Headers to send with the request. Can be used to send cookies,
+              user-agent, etc. Example: {"cookies": "testcookies"}'
+            zh_Hans: '随请求发送的头部。可以用来发送cookies、用户代理等。示例：{"cookies": "testcookies"}'
+          label:
+            en_US: headers
+            ja_JP: headers
+            pt_BR: headers
+            zh_Hans: 请求头
+          llm_description: ''
+          max: null
+          min: null
+          name: headers
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: 0
+          form: form
+          human_description:
+            en_US: Wait x amount of milliseconds for the page to load to fetch content.
+            ja_JP: Wait x amount of milliseconds for the page to load to fetch content.
+            pt_BR: Wait x amount of milliseconds for the page to load to fetch content.
+            zh_Hans: 等待x毫秒以使页面加载并获取内容。
+          label:
+            en_US: wait For
+            ja_JP: wait For
+            pt_BR: wait For
+            zh_Hans: 等待时间
+          llm_description: ''
+          max: null
+          min: 0
+          name: waitFor
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: 30000
+          form: form
+          human_description:
+            en_US: Timeout in milliseconds for the request.
+            ja_JP: Timeout in milliseconds for the request.
+            pt_BR: Timeout in milliseconds for the request.
+            zh_Hans: 请求的超时时间（以毫秒为单位）。
+          label:
+            en_US: Timeout
+            ja_JP: Timeout
+            pt_BR: Timeout
+            zh_Hans: Timeout
+          llm_description: ''
+          max: null
+          min: 0
+          name: timeout
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: "The schema for the data to be extracted. Example: {\n    \"type\"\
+              : \"object\",\n    \"properties\": {\"company_mission\": {\"type\":\
+              \ \"string\"}},\n    \"required\": [\"company_mission\"]\n}\n"
+            ja_JP: "The schema for the data to be extracted. Example: {\n    \"type\"\
+              : \"object\",\n    \"properties\": {\"company_mission\": {\"type\":\
+              \ \"string\"}},\n    \"required\": [\"company_mission\"]\n}\n"
+            pt_BR: "The schema for the data to be extracted. Example: {\n    \"type\"\
+              : \"object\",\n    \"properties\": {\"company_mission\": {\"type\":\
+              \ \"string\"}},\n    \"required\": [\"company_mission\"]\n}\n"
+            zh_Hans: "使用该结构去提取，示例：{\n     \"type\": \"object\",\n     \"properties\"\
+              : {\"company_mission\": {\"type\": \"string\"}},\n     \"required\"\
+              : [\"company_mission\"]\n }\n"
+          label:
+            en_US: Extractor Schema
+            ja_JP: Extractor Schema
+            pt_BR: Extractor Schema
+            zh_Hans: 提取时的结构
+          llm_description: ''
+          max: null
+          min: null
+          name: schema
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: The system prompt to use for the extraction.
+            ja_JP: The system prompt to use for the extraction.
+            pt_BR: The system prompt to use for the extraction.
+            zh_Hans: 用于提取的系统提示。
+          label:
+            en_US: Extractor System Prompt
+            ja_JP: Extractor System Prompt
+            pt_BR: Extractor System Prompt
+            zh_Hans: 提取时的系统提示词
+          llm_description: ''
+          max: null
+          min: null
+          name: systemPrompt
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: The prompt to use for the extraction without a schema.
+            ja_JP: The prompt to use for the extraction without a schema.
+            pt_BR: The prompt to use for the extraction without a schema.
+            zh_Hans: 用于无schema时提取的提示词
+          label:
+            en_US: Extractor Prompt
+            ja_JP: Extractor Prompt
+            pt_BR: Extractor Prompt
+            zh_Hans: 提取时的提示词
+          llm_description: ''
+          max: null
+          min: null
+          name: prompt
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          excludeTags: ''
+          formats: ''
+          headers: ''
+          includeTags: ''
+          onlyMainContent: ''
+          prompt: ''
+          schema: ''
+          systemPrompt: ''
+          timeout: ''
+          url: ''
+          waitFor: ''
+        provider_id: langgenius/firecrawl/firecrawl
+        provider_name: langgenius/firecrawl/firecrawl
+        provider_type: builtin
+        selected: false
+        title: producthunt
+        tool_configurations:
+          excludeTags:
+            type: mixed
+            value: null
+          formats:
+            type: mixed
+            value: markdown
+          headers:
+            type: mixed
+            value: null
+          includeTags:
+            type: mixed
+            value: section
+          onlyMainContent:
+            type: constant
+            value: true
+          prompt:
+            type: mixed
+            value: null
+          schema:
+            type: mixed
+            value: null
+          systemPrompt:
+            type: mixed
+            value: null
+          timeout:
+            type: constant
+            value: 30000
+          waitFor:
+            type: constant
+            value: 0
+        tool_description: 将任何网址转换为干净的数据。
+        tool_label: 单页面抓取
+        tool_name: scrape
+        tool_node_version: '2'
+        tool_parameters:
+          url:
+            type: mixed
+            value: https://www.producthunt.com/leaderboard/daily/{{#1739247876689.result#}}
+        type: tool
+      height: 323
+      id: '1755050084810'
+      position:
+        x: 1029
+        y: 361.5
+      positionAbsolute:
+        x: 1029
+        y: 361.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: '%Y-%m-%d %H:%M:%S'
+          form: form
+          human_description:
+            en_US: Time format in strftime standard.
+            ja_JP: Time format in strftime standard.
+            pt_BR: Time format in strftime standard.
+            zh_Hans: strftime 标准的时间格式。
+          label:
+            en_US: Format
+            ja_JP: Format
+            pt_BR: Format
+            zh_Hans: 格式
+          llm_description: null
+          max: null
+          min: null
+          name: format
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: UTC
+          form: form
+          human_description:
+            en_US: Timezone
+            ja_JP: Timezone
+            pt_BR: Timezone
+            zh_Hans: 时区
+          label:
+            en_US: Timezone
+            ja_JP: Timezone
+            pt_BR: Timezone
+            zh_Hans: 时区
+          llm_description: null
+          max: null
+          min: null
+          name: timezone
+          options:
+          - icon: null
+            label:
+              en_US: UTC
+              ja_JP: UTC
+              pt_BR: UTC
+              zh_Hans: UTC
+            value: UTC
+          - icon: null
+            label:
+              en_US: America/New_York
+              ja_JP: America/New_York
+              pt_BR: America/New_York
+              zh_Hans: 美洲/纽约
+            value: America/New_York
+          - icon: null
+            label:
+              en_US: America/Los_Angeles
+              ja_JP: America/Los_Angeles
+              pt_BR: America/Los_Angeles
+              zh_Hans: 美洲/洛杉矶
+            value: America/Los_Angeles
+          - icon: null
+            label:
+              en_US: America/Chicago
+              ja_JP: America/Chicago
+              pt_BR: America/Chicago
+              zh_Hans: 美洲/芝加哥
+            value: America/Chicago
+          - icon: null
+            label:
+              en_US: America/Sao_Paulo
+              ja_JP: America/Sao_Paulo
+              pt_BR: América/São Paulo
+              zh_Hans: 美洲/圣保罗
+            value: America/Sao_Paulo
+          - icon: null
+            label:
+              en_US: Asia/Shanghai
+              ja_JP: Asia/Shanghai
+              pt_BR: Asia/Shanghai
+              zh_Hans: 亚洲/上海
+            value: Asia/Shanghai
+          - icon: null
+            label:
+              en_US: Asia/Ho_Chi_Minh
+              ja_JP: Asia/Ho_Chi_Minh
+              pt_BR: Ásia/Ho Chi Minh
+              zh_Hans: 亚洲/胡志明市
+            value: Asia/Ho_Chi_Minh
+          - icon: null
+            label:
+              en_US: Asia/Tokyo
+              ja_JP: Asia/Tokyo
+              pt_BR: Asia/Tokyo
+              zh_Hans: 亚洲/东京
+            value: Asia/Tokyo
+          - icon: null
+            label:
+              en_US: Asia/Dubai
+              ja_JP: Asia/Dubai
+              pt_BR: Asia/Dubai
+              zh_Hans: 亚洲/迪拜
+            value: Asia/Dubai
+          - icon: null
+            label:
+              en_US: Asia/Kolkata
+              ja_JP: Asia/Kolkata
+              pt_BR: Asia/Kolkata
+              zh_Hans: 亚洲/加尔各答
+            value: Asia/Kolkata
+          - icon: null
+            label:
+              en_US: Asia/Seoul
+              ja_JP: Asia/Seoul
+              pt_BR: Asia/Seoul
+              zh_Hans: 亚洲/首尔
+            value: Asia/Seoul
+          - icon: null
+            label:
+              en_US: Asia/Singapore
+              ja_JP: Asia/Singapore
+              pt_BR: Asia/Singapore
+              zh_Hans: 亚洲/新加坡
+            value: Asia/Singapore
+          - icon: null
+            label:
+              en_US: Europe/London
+              ja_JP: Europe/London
+              pt_BR: Europe/London
+              zh_Hans: 欧洲/伦敦
+            value: Europe/London
+          - icon: null
+            label:
+              en_US: Europe/Berlin
+              ja_JP: Europe/Berlin
+              pt_BR: Europe/Berlin
+              zh_Hans: 欧洲/柏林
+            value: Europe/Berlin
+          - icon: null
+            label:
+              en_US: Europe/Moscow
+              ja_JP: Europe/Moscow
+              pt_BR: Europe/Moscow
+              zh_Hans: 欧洲/莫斯科
+            value: Europe/Moscow
+          - icon: null
+            label:
+              en_US: Australia/Sydney
+              ja_JP: Australia/Sydney
+              pt_BR: Australia/Sydney
+              zh_Hans: 澳大利亚/悉尼
+            value: Australia/Sydney
+          - icon: null
+            label:
+              en_US: Pacific/Auckland
+              ja_JP: Pacific/Auckland
+              pt_BR: Pacific/Auckland
+              zh_Hans: 太平洋/奥克兰
+            value: Pacific/Auckland
+          - icon: null
+            label:
+              en_US: Africa/Cairo
+              ja_JP: Africa/Cairo
+              pt_BR: Africa/Cairo
+              zh_Hans: 非洲/开罗
+            value: Africa/Cairo
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        params:
+          format: ''
+          timezone: ''
+        provider_id: time
+        provider_name: time
+        provider_type: builtin
+        selected: false
+        title: 获取当前时间
+        tool_configurations:
+          format:
+            type: mixed
+            value: '%Y-%m-%d %H:%M:%S'
+          timezone:
+            type: constant
+            value: UTC
+        tool_description: 一个用于获取当前时间的工具。
+        tool_label: 获取当前时间
+        tool_name: current_time
+        tool_node_version: '2'
+        tool_parameters: {}
+        type: tool
+      height: 115
+      id: '1754896636343'
+      position:
+        x: 363
+        y: 361.5
+      positionAbsolute:
+        x: 363
+        y: 361.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 8634fcb1-656a-429f-bf94-a6ed480d5830
+          role: system
+          text: '```xml
+
+            <instruction>
+
+            根据提供的best of product hunt信息，您的任务是提取产品链接信息。请按照以下步骤操作：
+
+
+            1. 首先，仔细阅读并理解提供的best of product hunt信息。
+
+            2. 其次，找出每个产品的链接信息。这些链接通常以“http://”或“https://”开头。
+
+            3. 最后，将这些产品链接信息按照以下格式组织起来：{产品1: 链接，产品2: 链接}。
+
+
+            注意：在输出结果中不应包含任何XML标签。
+
+
+            请参考以下示例以更好地理解任务要求：
+
+            </instruction>
+
+
+            <example>
+
+            输入：best of product hunt信息包括两款产品，第一款是“Product A”，其链接为“http://productA.com”，第二款是“Product
+            B”，其链接为“http://productB.com”。
+
+            输出：{"Product A": "http://productA.com", "Product B": "http://productB.com"}
+
+
+            </example>
+
+
+            <instruction>
+
+            为了保证输出结果的准确性，请确保每个产品的名称与链接都与提供的信息完全一致。如果链接无法打开或者不存在，那么就不要包含在输出结果中。
+
+            </instruction>
+
+            ```
+
+            '
+        - id: d0c88600-88eb-4db1-ab79-539d2690db3e
+          role: user
+          text: '{{#1755050084810.text#}}'
+        selected: false
+        title: 榜单提取
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 89
+      id: '1754900283785'
+      position:
+        x: 1362
+        y: 361.5
+      positionAbsolute:
+        x: 1362
+        y: 361.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        code: "import json\ndef main(arg1: str) -> dict:\n    products = json.loads(arg1)\n\
+          \    return {\n        \"result\": [{\"key\": k, \"value\": v} for k, v\
+          \ in products.items()],\n    }\n"
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: array[object]
+        selected: false
+        title: 代码执行 2
+        type: code
+        variables:
+        - value_selector:
+          - '1754900283785'
+          - text
+          value_type: string
+          variable: arg1
+      height: 53
+      id: '1754900772997'
+      position:
+        x: 1695
+        y: 361.5
+      positionAbsolute:
+        x: 1695
+        y: 361.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: ''
+        error_handle_mode: terminated
+        height: 225
+        is_parallel: false
+        iterator_input_type: array[object]
+        iterator_selector:
+        - '1754900772997'
+        - result
+        output_selector:
+        - '1754901927324'
+        - result
+        output_type: array[string]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1754901211621start
+        title: 迭代
+        type: iteration
+        width: 1416
+      height: 225
+      id: '1754901211621'
+      position:
+        x: 2109.5
+        y: 361.5
+      positionAbsolute:
+        x: 2109.5
+        y: 361.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 1416
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1754901211621start
+      parentId: '1754901211621'
+      position:
+        x: 60
+        y: 80.5
+      positionAbsolute:
+        x: 2169.5
+        y: 442
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        code: "\ndef main(arg1: str) -> dict:\n    return {\n        \"product\":\
+          \ arg1[\"key\"],\n        \"url\": arg1[\"value\"]\n    }\n"
+        code_language: python3
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1754901211621'
+        outputs:
+          product:
+            children: null
+            type: string
+          url:
+            children: null
+            type: string
+        selected: false
+        title: url
+        type: code
+        variables:
+        - value_selector:
+          - '1754901211621'
+          - item
+          value_type: string
+          variable: arg1
+      height: 53
+      id: '1754901221867'
+      parentId: '1754901211621'
+      position:
+        x: 204
+        y: 78
+      positionAbsolute:
+        x: 2313.5
+        y: 439.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1754901211621'
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: One or more URLs to extract content from (comma-separated if multiple).
+            ja_JP: One or more URLs to extract content from (comma-separated if multiple).
+            pt_BR: One or more URLs to extract content from (comma-separated if multiple).
+            zh_Hans: 要从中提取内容的一个或多个 URL（如果有多个，请用逗号分隔）。
+          label:
+            en_US: URLs
+            ja_JP: URLs
+            pt_BR: URLs
+            zh_Hans: URLs
+          llm_description: One or more URLs to extract content from (comma-separated
+            if multiple).
+          max: null
+          min: null
+          name: urls
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: 0
+          form: form
+          human_description:
+            en_US: Include a list of images extracted from the URLs in the response.
+            ja_JP: Include a list of images extracted from the URLs in the response.
+            pt_BR: Include a list of images extracted from the URLs in the response.
+            zh_Hans: 在响应中包含从 URL 提取的图像列表。
+          label:
+            en_US: Include Images
+            ja_JP: Include Images
+            pt_BR: Include Images
+            zh_Hans: 包含图像
+          llm_description: Include images from the URLs in the response. Default is
+            false.
+          max: null
+          min: null
+          name: include_images
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        - auto_generate: null
+          default: basic
+          form: llm
+          human_description:
+            en_US: The depth of the extraction process. 'advanced' retrieves more
+              data but may increase latency and costs more credits.
+            ja_JP: The depth of the extraction process. 'advanced' retrieves more
+              data but may increase latency and costs more credits.
+            pt_BR: The depth of the extraction process. 'advanced' retrieves more
+              data but may increase latency and costs more credits.
+            zh_Hans: 提取过程的深度。"advanced"检索更多数据，但可能增加延迟和消耗更多积分。
+          label:
+            en_US: Extract Depth
+            ja_JP: Extract Depth
+            pt_BR: Extract Depth
+            zh_Hans: 提取深度
+          llm_description: Extraction depth - 'basic' (default, faster) or 'advanced'
+            (more data, higher cost).
+          max: null
+          min: null
+          name: extract_depth
+          options:
+          - icon: ''
+            label:
+              en_US: Basic
+              ja_JP: Basic
+              pt_BR: Basic
+              zh_Hans: 基本
+            value: basic
+          - icon: ''
+            label:
+              en_US: Advanced
+              ja_JP: Advanced
+              pt_BR: Advanced
+              zh_Hans: 高级
+            value: advanced
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        params:
+          extract_depth: ''
+          include_images: ''
+          urls: ''
+        provider_id: langgenius/tavily/tavily
+        provider_name: langgenius/tavily/tavily
+        provider_type: builtin
+        selected: false
+        title: url检索
+        tool_configurations:
+          include_images:
+            type: constant
+            value: false
+        tool_description: 使用 Tavily Extract 从一个或多个指定的 URL 提取网页内容。
+        tool_label: Tavily Extract
+        tool_name: tavily_extract
+        tool_node_version: '2'
+        tool_parameters:
+          extract_depth:
+            type: constant
+            value: basic
+          urls:
+            type: mixed
+            value: '{{#1754901221867.url#}}'
+        type: tool
+      height: 89
+      id: '1754901752863'
+      parentId: '1754901211621'
+      position:
+        x: 507
+        y: 60
+      positionAbsolute:
+        x: 2616.5
+        y: 421.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+      zIndex: 1002
+    - data:
+        desc: ''
+        selected: false
+        template: '{{ arg1 | join("\n\n")}}'
+        title: 模板转换
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1754901211621'
+          - output
+          value_type: array[string]
+          variable: arg1
+      height: 53
+      id: '1754901848424'
+      position:
+        x: 3697
+        y: 361.5
+      positionAbsolute:
+        x: 3697
+        y: 361.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        code: "\ndef main(arg1: str, arg2: str, url: str, index: float) -> dict:\n\
+          \    return {\n        \"result\": f\"{index}. [**{arg1}**]({url}): {arg2}\"\
+          \n    }\n"
+        code_language: python3
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1754901211621'
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行 4
+        type: code
+        variables:
+        - value_selector:
+          - '1754901221867'
+          - product
+          value_type: string
+          variable: arg1
+        - value_selector:
+          - '1754902535648'
+          - text
+          value_type: string
+          variable: arg2
+        - value_selector:
+          - '1754901221867'
+          - url
+          value_type: string
+          variable: url
+        - value_selector:
+          - '1754901211621'
+          - index
+          value_type: number
+          variable: index
+      height: 53
+      id: '1754901927324'
+      parentId: '1754901211621'
+      position:
+        x: 1113
+        y: 78
+      positionAbsolute:
+        x: 3222.5
+        y: 439.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1754901211621'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 0f81d7f8-3adc-4997-8a91-955ae2684782
+          role: system
+          text: '```xml
+
+            <instruction>
+
+            根据所给的{{#1754901221867.product#}} APP介绍页内容，你需要总结一段话来介绍这个APP。这段总结的字数不能超过50字。请确保你的总结既准确又简洁，可以反映出APP的主要功能和特点。注意，输出结果中不能包含任何XML标签。
+
+            </instruction>
+
+
+            <example>
+
+            例如，如果APP介绍页内容是：“我们的应用程序是一个全面的健康和健身平台。它跟踪你的步数、睡眠模式、饮食习惯，并提供定制的健康建议。它还包括一个社区，你可以在那里分享你的进步和成就。”
+
+            那么，你可能会这样总结：“全面的健康和健身APP，跟踪步数、睡眠和饮食，提供个性化建议，并设有分享进步的社区。”
+
+            </example>
+
+
+            <example>
+
+            另一个例子，如果APP介绍页内容是：“我们的应用程序是一个在线学习平台，提供各种课程，从编程到烹饪。它有专业的导师指导，并提供互动式学习体验。”
+
+            那么，你可能会这样总结：“在线学习平台APP，提供从编程到烹饪的各种课程，有专业导师指导和互动式学习体验。”
+
+            </example>
+
+
+            <example>
+
+            再举一个例子，如果APP介绍页内容是：“我们的应用程序是一个旅行规划工具，提供全球各地的旅行信息、酒店预订和飞机票预订。它还有一个功能强大的旅行日志功能。”
+
+            那么，你可能会这样总结：“旅行规划工具APP，提供全球旅行信息、酒店和飞机票预订，还有强大的旅行日志功能。”
+
+            </example>
+
+            ```'
+        - id: 809d2f46-9a6c-4001-b519-6f9a8abd188e
+          role: user
+          text: '{{#1754901752863.text#}}'
+        selected: false
+        title: APP介绍
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 89
+      id: '1754902535648'
+      parentId: '1754901211621'
+      position:
+        x: 810
+        y: 60
+      positionAbsolute:
+        x: 2919.5
+        y: 421.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+      zIndex: 1002
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The webhook URL or key for the Lark bot. You can input either a
+              complete webhook URL or just the webhook key.
+            ja_JP: Larkボットのwebhook URLまたはキー。完全なwebhook URLまたはwebhookキーのみを入力できます。
+            pt_BR: URL ou chave do webhook para o bot do Lark. Você pode inserir a
+              URL completa do webhook ou apenas a chave do webhook.
+            zh_Hans: 飞书机器人的webhook地址或key。您可以输入完整webhook地址或仅webhook的key。
+          label:
+            en_US: Webhook URL/Key
+            ja_JP: Webhook URL/キー
+            pt_BR: URL/Chave do Webhook
+            zh_Hans: Webhook地址/Key
+          llm_description: The webhook URL or key for the Lark bot.
+          max: null
+          min: null
+          name: webhook
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 'The text content to be displayed in the card message. Supports
+              basic markdown: **bold**, *italic*, [link](url), bullet points with
+              -, and @everyone with <at id=all></at>.'
+            ja_JP: カードメッセージに表示するテキスト内容。基本的なmarkdown形式をサポート：**太字**、*斜体*、[リンク](url)、-
+              による箇条書き、<at id=all></at> による全員メンション。
+            pt_BR: 'O conteúdo de texto a ser exibido na mensagem do cartão. Suporta
+              markdown básico: **negrito**, *itálico*, [link](url), marcadores com
+              -, e mencionar todos com <at id=all></at>.'
+            zh_Hans: 要在卡片消息中显示的文本内容。支持基本的 markdown 格式：**粗体**、*斜体*、[链接](url)、以 - 开头的列表，以及使用
+              <at id=all></at> 来@所有人。
+          label:
+            en_US: Card Content
+            ja_JP: カード内容
+            pt_BR: Conteúdo do Cartão
+            zh_Hans: 卡片内容
+          llm_description: The text content that will be displayed in the card message,
+            supports basic markdown formatting including @everyone.
+          max: null
+          min: null
+          name: card_content
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: Optional title for the card message.
+            ja_JP: カードメッセージのオプションタイトル。
+            pt_BR: Título opcional para a mensagem do cartão.
+            zh_Hans: 卡片消息的可选标题。
+          label:
+            en_US: Card Title
+            ja_JP: カードタイトル
+            pt_BR: Título do Cartão
+            zh_Hans: 卡片标题
+          llm_description: Optional title to be displayed at the top of the card.
+          max: null
+          min: null
+          name: title
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: info
+          form: form
+          human_description:
+            en_US: Card message type (info/warning/success/error)
+            ja_JP: カードメッセージタイプ（情報/警告/成功/エラー）
+            pt_BR: Tipo de mensagem de cartão (informação/aviso/sucesso/erro)
+            zh_Hans: 卡片消息类型（信息/警告/成功/错误）
+          label:
+            en_US: Card Type
+            ja_JP: カードタイプ
+            pt_BR: Tipo do Cartão
+            zh_Hans: 卡片类型
+          llm_description: ''
+          max: null
+          min: null
+          name: card_type
+          options:
+          - icon: ''
+            label:
+              en_US: Information
+              ja_JP: 情報
+              pt_BR: Informação
+              zh_Hans: 信息
+            value: info
+          - icon: ''
+            label:
+              en_US: Warning
+              ja_JP: 警告
+              pt_BR: Aviso
+              zh_Hans: 警告
+            value: warning
+          - icon: ''
+            label:
+              en_US: Success
+              ja_JP: 成功
+              pt_BR: Sucesso
+              zh_Hans: 成功
+            value: success
+          - icon: ''
+            label:
+              en_US: Error
+              ja_JP: エラー
+              pt_BR: Erro
+              zh_Hans: 错误
+            value: error
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: 1
+          form: form
+          human_description:
+            en_US: Show message timestamp (optional)
+            ja_JP: メッセージのタイムスタンプを表示（オプション）
+            pt_BR: Mostrar timestamp da mensagem (opcional)
+            zh_Hans: 显示消息时间戳（可选）
+          label:
+            en_US: Show Time
+            ja_JP: 時間を表示
+            pt_BR: Mostrar Tempo
+            zh_Hans: 显示时间
+          llm_description: ''
+          max: null
+          min: null
+          name: show_time
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        params:
+          card_content: ''
+          card_type: ''
+          show_time: ''
+          title: ''
+          webhook: ''
+        provider_id: opsworld30/lark_notify/lark_notify
+        provider_name: opsworld30/lark_notify/lark_notify
+        provider_type: builtin
+        selected: false
+        title: ProductHunt Trending
+        tool_configurations:
+          card_type:
+            type: constant
+            value: info
+          show_time:
+            type: constant
+            value: true
+        tool_description: 发送交互式卡片消息到飞书群聊，支持自定义样式。
+        tool_label: 飞书卡片消息
+        tool_name: lark_card
+        tool_node_version: '2'
+        tool_parameters:
+          card_content:
+            type: mixed
+            value: '{{#1754901848424.output#}}'
+          title:
+            type: mixed
+            value: ProductHunt Trending
+          webhook:
+            type: mixed
+            value: https://open.feishu.cn/open-apis/bot/v2/hook/2995e149-9152-4309-bae6-5c7e1d803540
+        type: tool
+      height: 115
+      id: '17549035069060'
+      position:
+        x: 4030
+        y: 361.5
+      positionAbsolute:
+        x: 4030
+        y: 361.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 215d9222-ac4e-46e6-a82b-07e2656bd26d
+          role: system
+          text: "```xml\n<instruction>\n根据用户提供的huggingface trending结果（markdown格式），您需要完成以下步骤：\n\
+            1. 解析markdown内容，找出trending top10模型的相关信息。这些信息应该包括模型的名称、类型和链接。\n2. 将这些信息以json格式输出。每个模型的信息应该是一个单独的json对象，所有模型的json对象合在一起构成一个json数组。\n\
+            3. 在json对象中，模型的名称、类型和链接分别对应\"name\"、\"type\"和\"url\"这三个键。\n\n注意：输出结果不应包含任何xml标签。\n\
+            \n<example>\n例如，如果markdown内容如下：\n\n1. [bert-base-uncased](https://huggingface.co/bert-base-uncased)\
+            \ - Transformer model\n2. [gpt-2](https://huggingface.co/gpt-2) - Transformer\
+            \ model\n3. [roberta-base](https://huggingface.co/roberta-base) - Transformer\
+            \ model\n\n那么，输出的json格式应该是：\n\n[\n  {\n    \"name\": \"bert-base-uncased\"\
+            ,\n    \"type\": \"Transformer model\",\n    \"url\": \"https://huggingface.co/bert-base-uncased\"\
+            \n  },\n  {\n    \"name\": \"gpt-2\",\n    \"type\": \"Transformer model\"\
+            ,\n    \"url\": \"https://huggingface.co/gpt-2\"\n  },\n  {\n    \"name\"\
+            : \"roberta-base\",\n    \"type\": \"Transformer model\",\n    \"url\"\
+            : \"https://huggingface.co/roberta-base\"\n  }\n]\n</example>\n\n<example>\n\
+            另一个例子，如果markdown内容如下：\n\n1. [distilbert-base-uncased](https://huggingface.co/distilbert-base-uncased)\
+            \ - Distilled Transformer model\n2. [albert-base-v2](https://huggingface.co/albert-base-v2)\
+            \ - Transformer model\n3. [t5-small](https://huggingface.co/t5-small)\
+            \ - Text-to-Text Transfer Transformer model\n\n那么，输出的json格式应该是：\n\n[\n\
+            \  {\n    \"name\": \"distilbert-base-uncased\",\n    \"type\": \"Distilled\
+            \ Transformer model\",\n    \"url\": \"https://huggingface.co/distilbert-base-uncased\"\
+            \n  },\n  {\n    \"name\": \"albert-base-v2\",\n    \"type\": \"Transformer\
+            \ model\",\n    \"url\": \"https://huggingface.co/albert-base-v2\"\n \
+            \ },\n  {\n    \"name\": \"t5-small\",\n    \"type\": \"Text-to-Text Transfer\
+            \ Transformer model\",\n    \""
+        - id: 6603624a-d529-42d0-847a-926f4c3d72a5
+          role: user
+          text: '{{#1754963331337.text#}}'
+        selected: false
+        title: LLM 4
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 89
+      id: '1754904152328'
+      position:
+        x: 1362
+        y: 1605.5
+      positionAbsolute:
+        x: 1362
+        y: 1605.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: https://rsshub.app
+          form: form
+          human_description:
+            en_US: The base URL of RSSHub instance (default is https://rsshub.app)
+            ja_JP: RSSHubインスタンスのベースURL（デフォルトはhttps://rsshub.app）
+            pt_BR: The base URL of RSSHub instance (default is https://rsshub.app)
+            zh_Hans: RSSHub实例的基础URL（默认为https://rsshub.app）
+          label:
+            en_US: RSSHub Base URL
+            ja_JP: RSSHubベースURL
+            pt_BR: RSSHub Base URL
+            zh_Hans: RSSHub基础URL
+          llm_description: The base URL of RSSHub instance (default is https://rsshub.app)
+          max: null
+          min: null
+          name: base_url
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: Access key for RSSHub routes (e.g. ILoveRSSHub). Leave empty if
+              not needed.
+            ja_JP: RSSHubルートのアクセスキー（例：ILoveRSSHub）。必要ない場合は空のままにしてください。
+            pt_BR: Access key for RSSHub routes (e.g. ILoveRSSHub). Leave empty if
+              not needed.
+            zh_Hans: RSSHub路由的访问密钥（例如：ILoveRSSHub）。如不需要请留空。
+          label:
+            en_US: RSSHub Access Key
+            ja_JP: RSSHubアクセスキー
+            pt_BR: RSSHub Access Key
+            zh_Hans: RSSHub访问密钥
+          llm_description: Access key for RSSHub routes (e.g. ILoveRSSHub). Leave
+            empty if not needed.
+          max: null
+          min: null
+          name: access_key
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The RSSHub route path (e.g. /zhihu/hot, /sspai/matrix)
+            ja_JP: RSSHubのルートパス（例：/zhihu/hot, /sspai/matrix）
+            pt_BR: The RSSHub route path (e.g. /zhihu/hot, /sspai/matrix)
+            zh_Hans: RSSHub的路由路径（例如：/zhihu/hot, /sspai/matrix）
+          label:
+            en_US: RSSHub Route
+            ja_JP: RSSHubルート
+            pt_BR: RSSHub Route
+            zh_Hans: RSSHub路由
+          llm_description: The RSSHub route path without the base URL (e.g. /zhihu/hot,
+            /sspai/matrix)
+          max: null
+          min: null
+          name: route
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 'Maximum number of items to return (default: 10)'
+            ja_JP: 返される最大アイテム数（デフォルト：10）
+            pt_BR: 'Maximum number of items to return (default: 10)'
+            zh_Hans: 返回的最大条目数量（默认：10）
+          label:
+            en_US: Item Limit
+            ja_JP: アイテム数制限
+            pt_BR: Item Limit
+            zh_Hans: 条目数量限制
+          llm_description: 'Maximum number of items to return (default: 10)'
+          max: null
+          min: null
+          name: limit
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        params:
+          access_key: ''
+          base_url: ''
+          limit: ''
+          route: ''
+        provider_id: stvlynn/rsshub/rsshub
+        provider_name: stvlynn/rsshub/rsshub
+        provider_type: builtin
+        selected: false
+        title: 自定义路由
+        tool_configurations:
+          access_key:
+            type: mixed
+            value: null
+          base_url:
+            type: mixed
+            value: https://rsshub.app
+        tool_description: 使用自定义路由从RSSHub获取RSS订阅源
+        tool_label: 自定义路由
+        tool_name: custom_route
+        tool_node_version: '2'
+        tool_parameters:
+          limit:
+            type: constant
+            value: null
+          route:
+            type: mixed
+            value: huggingface/blog-zh
+        type: tool
+      height: 115
+      id: '1754907888977'
+      position:
+        x: 1029
+        y: 724.5
+      positionAbsolute:
+        x: 1029
+        y: 724.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: https://rsshub.app
+          form: form
+          human_description:
+            en_US: The base URL of RSSHub instance (default is https://rsshub.app)
+            ja_JP: RSSHubインスタンスのベースURL（デフォルトはhttps://rsshub.app）
+            pt_BR: The base URL of RSSHub instance (default is https://rsshub.app)
+            zh_Hans: RSSHub实例的基础URL（默认为https://rsshub.app）
+          label:
+            en_US: RSSHub Base URL
+            ja_JP: RSSHubベースURL
+            pt_BR: RSSHub Base URL
+            zh_Hans: RSSHub基础URL
+          llm_description: The base URL of RSSHub instance (default is https://rsshub.app)
+          max: null
+          min: null
+          name: base_url
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: Access key for RSSHub routes (e.g. ILoveRSSHub). Leave empty if
+              not needed.
+            ja_JP: RSSHubルートのアクセスキー（例：ILoveRSSHub）。必要ない場合は空のままにしてください。
+            pt_BR: Access key for RSSHub routes (e.g. ILoveRSSHub). Leave empty if
+              not needed.
+            zh_Hans: RSSHub路由的访问密钥（例如：ILoveRSSHub）。如不需要请留空。
+          label:
+            en_US: RSSHub Access Key
+            ja_JP: RSSHubアクセスキー
+            pt_BR: RSSHub Access Key
+            zh_Hans: RSSHub访问密钥
+          llm_description: Access key for RSSHub routes (e.g. ILoveRSSHub). Leave
+            empty if not needed.
+          max: null
+          min: null
+          name: access_key
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The RSSHub route path (e.g. /zhihu/hot, /sspai/matrix)
+            ja_JP: RSSHubのルートパス（例：/zhihu/hot, /sspai/matrix）
+            pt_BR: The RSSHub route path (e.g. /zhihu/hot, /sspai/matrix)
+            zh_Hans: RSSHub的路由路径（例如：/zhihu/hot, /sspai/matrix）
+          label:
+            en_US: RSSHub Route
+            ja_JP: RSSHubルート
+            pt_BR: RSSHub Route
+            zh_Hans: RSSHub路由
+          llm_description: The RSSHub route path without the base URL (e.g. /zhihu/hot,
+            /sspai/matrix)
+          max: null
+          min: null
+          name: route
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 'Maximum number of items to return (default: 10)'
+            ja_JP: 返される最大アイテム数（デフォルト：10）
+            pt_BR: 'Maximum number of items to return (default: 10)'
+            zh_Hans: 返回的最大条目数量（默认：10）
+          label:
+            en_US: Item Limit
+            ja_JP: アイテム数制限
+            pt_BR: Item Limit
+            zh_Hans: 条目数量限制
+          llm_description: 'Maximum number of items to return (default: 10)'
+          max: null
+          min: null
+          name: limit
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        params:
+          access_key: ''
+          base_url: ''
+          limit: ''
+          route: ''
+        provider_id: stvlynn/rsshub/rsshub
+        provider_name: stvlynn/rsshub/rsshub
+        provider_type: builtin
+        selected: false
+        title: 自定义路由
+        tool_configurations:
+          access_key:
+            type: mixed
+            value: null
+          base_url:
+            type: mixed
+            value: https://rsshub.app
+        tool_description: 使用自定义路由从RSSHub获取RSS订阅源
+        tool_label: 自定义路由
+        tool_name: custom_route
+        tool_node_version: '2'
+        tool_parameters:
+          limit:
+            type: constant
+            value: null
+          route:
+            type: mixed
+            value: huggingface/daily-papers
+        type: tool
+      height: 115
+      id: '1754907918686'
+      position:
+        x: 1029
+        y: 2001
+      positionAbsolute:
+        x: 1029
+        y: 2001
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The URL of the website to scrape and extract data from.
+            ja_JP: The URL of the website to scrape and extract data from.
+            pt_BR: The URL of the website to scrape and extract data from.
+            zh_Hans: 要抓取并提取数据的网站URL。
+          label:
+            en_US: URL to scrape
+            ja_JP: URL to scrape
+            pt_BR: URL to scrape
+            zh_Hans: 要抓取的URL
+          llm_description: The URL of the website that needs to be crawled. This is
+            a required parameter.
+          max: null
+          min: null
+          name: url
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Formats to include in the output. Available options: markdown,
+              html, rawHtml, links, screenshot, extract, screenshot@fullPage'
+            ja_JP: 'Formats to include in the output. Available options: markdown,
+              html, rawHtml, links, screenshot, extract, screenshot@fullPage'
+            pt_BR: 'Formats to include in the output. Available options: markdown,
+              html, rawHtml, links, screenshot, extract, screenshot@fullPage'
+            zh_Hans: '输出中应包含的格式。可以填入: markdown, html, rawHtml, links, screenshot,
+              extract, screenshot@fullPage'
+          label:
+            en_US: Formats
+            ja_JP: Formats
+            pt_BR: Formats
+            zh_Hans: 结果的格式
+          llm_description: ''
+          max: null
+          min: null
+          name: formats
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: 0
+          form: form
+          human_description:
+            en_US: Only return the main content of the page excluding headers, navs,
+              footers, etc.
+            ja_JP: Only return the main content of the page excluding headers, navs,
+              footers, etc.
+            pt_BR: Only return the main content of the page excluding headers, navs,
+              footers, etc.
+            zh_Hans: 只返回页面的主要内容，不包括头部、导航栏、尾部等。
+          label:
+            en_US: only Main Content
+            ja_JP: only Main Content
+            pt_BR: only Main Content
+            zh_Hans: 仅抓取主要内容
+          llm_description: ''
+          max: null
+          min: null
+          name: onlyMainContent
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Only include tags, classes and ids from the page in the final
+              output. Use comma separated values. Example: script, .ad, #footer'
+            ja_JP: 'Only include tags, classes and ids from the page in the final
+              output. Use comma separated values. Example: script, .ad, #footer'
+            pt_BR: 'Only include tags, classes and ids from the page in the final
+              output. Use comma separated values. Example: script, .ad, #footer'
+            zh_Hans: '仅在最终输出中包含HTML页面的这些标签，可以通过标签名、类或ID来设定，使用逗号分隔值。示例：script, .ad,
+              #footer'
+          label:
+            en_US: Include Tags
+            ja_JP: Include Tags
+            pt_BR: Include Tags
+            zh_Hans: 仅抓取这些标签
+          llm_description: ''
+          max: null
+          min: null
+          name: includeTags
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Tags, classes and ids to remove from the page. Use comma separated
+              values. Example: script, .ad, #footer
+
+              '
+            ja_JP: 'Tags, classes and ids to remove from the page. Use comma separated
+              values. Example: script, .ad, #footer
+
+              '
+            pt_BR: 'Tags, classes and ids to remove from the page. Use comma separated
+              values. Example: script, .ad, #footer
+
+              '
+            zh_Hans: '要在最终输出中移除HTML页面的这些标签，可以通过标签名、类或ID来设定，使用逗号分隔值。示例：script, .ad,
+              #footer
+
+              '
+          label:
+            en_US: Exclude Tags
+            ja_JP: Exclude Tags
+            pt_BR: Exclude Tags
+            zh_Hans: 要移除这些标签
+          llm_description: ''
+          max: null
+          min: null
+          name: excludeTags
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Headers to send with the request. Can be used to send cookies,
+              user-agent, etc. Example: {"cookies": "testcookies"}'
+            ja_JP: 'Headers to send with the request. Can be used to send cookies,
+              user-agent, etc. Example: {"cookies": "testcookies"}'
+            pt_BR: 'Headers to send with the request. Can be used to send cookies,
+              user-agent, etc. Example: {"cookies": "testcookies"}'
+            zh_Hans: '随请求发送的头部。可以用来发送cookies、用户代理等。示例：{"cookies": "testcookies"}'
+          label:
+            en_US: headers
+            ja_JP: headers
+            pt_BR: headers
+            zh_Hans: 请求头
+          llm_description: ''
+          max: null
+          min: null
+          name: headers
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: 0
+          form: form
+          human_description:
+            en_US: Wait x amount of milliseconds for the page to load to fetch content.
+            ja_JP: Wait x amount of milliseconds for the page to load to fetch content.
+            pt_BR: Wait x amount of milliseconds for the page to load to fetch content.
+            zh_Hans: 等待x毫秒以使页面加载并获取内容。
+          label:
+            en_US: wait For
+            ja_JP: wait For
+            pt_BR: wait For
+            zh_Hans: 等待时间
+          llm_description: ''
+          max: null
+          min: 0
+          name: waitFor
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: 30000
+          form: form
+          human_description:
+            en_US: Timeout in milliseconds for the request.
+            ja_JP: Timeout in milliseconds for the request.
+            pt_BR: Timeout in milliseconds for the request.
+            zh_Hans: 请求的超时时间（以毫秒为单位）。
+          label:
+            en_US: Timeout
+            ja_JP: Timeout
+            pt_BR: Timeout
+            zh_Hans: Timeout
+          llm_description: ''
+          max: null
+          min: 0
+          name: timeout
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: "The schema for the data to be extracted. Example: {\n    \"type\"\
+              : \"object\",\n    \"properties\": {\"company_mission\": {\"type\":\
+              \ \"string\"}},\n    \"required\": [\"company_mission\"]\n}\n"
+            ja_JP: "The schema for the data to be extracted. Example: {\n    \"type\"\
+              : \"object\",\n    \"properties\": {\"company_mission\": {\"type\":\
+              \ \"string\"}},\n    \"required\": [\"company_mission\"]\n}\n"
+            pt_BR: "The schema for the data to be extracted. Example: {\n    \"type\"\
+              : \"object\",\n    \"properties\": {\"company_mission\": {\"type\":\
+              \ \"string\"}},\n    \"required\": [\"company_mission\"]\n}\n"
+            zh_Hans: "使用该结构去提取，示例：{\n     \"type\": \"object\",\n     \"properties\"\
+              : {\"company_mission\": {\"type\": \"string\"}},\n     \"required\"\
+              : [\"company_mission\"]\n }\n"
+          label:
+            en_US: Extractor Schema
+            ja_JP: Extractor Schema
+            pt_BR: Extractor Schema
+            zh_Hans: 提取时的结构
+          llm_description: ''
+          max: null
+          min: null
+          name: schema
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: The system prompt to use for the extraction.
+            ja_JP: The system prompt to use for the extraction.
+            pt_BR: The system prompt to use for the extraction.
+            zh_Hans: 用于提取的系统提示。
+          label:
+            en_US: Extractor System Prompt
+            ja_JP: Extractor System Prompt
+            pt_BR: Extractor System Prompt
+            zh_Hans: 提取时的系统提示词
+          llm_description: ''
+          max: null
+          min: null
+          name: systemPrompt
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: The prompt to use for the extraction without a schema.
+            ja_JP: The prompt to use for the extraction without a schema.
+            pt_BR: The prompt to use for the extraction without a schema.
+            zh_Hans: 用于无schema时提取的提示词
+          label:
+            en_US: Extractor Prompt
+            ja_JP: Extractor Prompt
+            pt_BR: Extractor Prompt
+            zh_Hans: 提取时的提示词
+          llm_description: ''
+          max: null
+          min: null
+          name: prompt
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          excludeTags: ''
+          formats: ''
+          headers: ''
+          includeTags: ''
+          onlyMainContent: ''
+          prompt: ''
+          schema: ''
+          systemPrompt: ''
+          timeout: ''
+          url: ''
+          waitFor: ''
+        provider_id: langgenius/firecrawl/firecrawl
+        provider_name: langgenius/firecrawl/firecrawl
+        provider_type: builtin
+        selected: false
+        title: huggingface models
+        tool_configurations:
+          excludeTags:
+            type: mixed
+            value: null
+          formats:
+            type: mixed
+            value: markdown
+          headers:
+            type: mixed
+            value: null
+          includeTags:
+            type: mixed
+            value: article
+          onlyMainContent:
+            type: constant
+            value: true
+          prompt:
+            type: mixed
+            value: ''
+          schema:
+            type: mixed
+            value: ''
+          systemPrompt:
+            type: mixed
+            value: ''
+          timeout:
+            type: constant
+            value: 30000
+          waitFor:
+            type: constant
+            value: 0
+        tool_description: 将任何网址转换为干净的数据。
+        tool_label: 单页面抓取
+        tool_name: scrape
+        tool_node_version: '2'
+        tool_parameters:
+          url:
+            type: mixed
+            value: https://huggingface.co/models?sort=trending
+        type: tool
+      height: 323
+      id: '1754963331337'
+      position:
+        x: 1029
+        y: 1605.5
+      positionAbsolute:
+        x: 1029
+        y: 1605.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        code: "import json\n\ndef main(text: str) -> dict:\n    return {\n       \
+          \ \"result\": json.loads(text),\n    }\n"
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: array[object]
+        selected: false
+        title: 代码执行 5
+        type: code
+        variables:
+        - value_selector:
+          - '1754904152328'
+          - text
+          value_type: string
+          variable: text
+      height: 53
+      id: '1754988690702'
+      position:
+        x: 1695
+        y: 1605.5
+      positionAbsolute:
+        x: 1695
+        y: 1605.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: ''
+        error_handle_mode: terminated
+        height: 443
+        is_parallel: false
+        iterator_input_type: array[object]
+        iterator_selector:
+        - '1754988690702'
+        - result
+        output_selector:
+        - '1754988760109017549887601102'
+        - result
+        output_type: array[string]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1754988760109start
+        title: 迭代 (1)
+        type: iteration
+        width: 1579
+      height: 443
+      id: '17549887601090'
+      position:
+        x: 2028
+        y: 1496.5
+      positionAbsolute:
+        x: 2028
+        y: 1496.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 1579
+      zIndex: 1
+    - data:
+        code: "\ndef main(arg1: str) -> dict:\n    return {\n        \"name\": arg1[\"\
+          name\"],\n        \"url\": arg1[\"url\"],\n        \"type\": arg1[\"type\"\
+          ]\n    }\n"
+        code_language: python3
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '17549887601090'
+        outputs:
+          name:
+            children: null
+            type: string
+          type:
+            children: null
+            type: string
+          url:
+            children: null
+            type: string
+        selected: false
+        title: name-url-type
+        type: code
+        variables:
+        - value_selector:
+          - '17549887601090'
+          - item
+          value_type: string
+          variable: arg1
+      height: 53
+      id: '1754988760109017549887601100'
+      parentId: '17549887601090'
+      position:
+        x: 60
+        y: 195
+      positionAbsolute:
+        x: 2088
+        y: 1691.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '17549887601090'
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The URL of the website to scrape and extract data from.
+            ja_JP: The URL of the website to scrape and extract data from.
+            pt_BR: The URL of the website to scrape and extract data from.
+            zh_Hans: 要抓取并提取数据的网站URL。
+          label:
+            en_US: URL to scrape
+            ja_JP: URL to scrape
+            pt_BR: URL to scrape
+            zh_Hans: 要抓取的URL
+          llm_description: The URL of the website that needs to be crawled. This is
+            a required parameter.
+          max: null
+          min: null
+          name: url
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Formats to include in the output. Available options: markdown,
+              html, rawHtml, links, screenshot, extract, screenshot@fullPage'
+            ja_JP: 'Formats to include in the output. Available options: markdown,
+              html, rawHtml, links, screenshot, extract, screenshot@fullPage'
+            pt_BR: 'Formats to include in the output. Available options: markdown,
+              html, rawHtml, links, screenshot, extract, screenshot@fullPage'
+            zh_Hans: '输出中应包含的格式。可以填入: markdown, html, rawHtml, links, screenshot,
+              extract, screenshot@fullPage'
+          label:
+            en_US: Formats
+            ja_JP: Formats
+            pt_BR: Formats
+            zh_Hans: 结果的格式
+          llm_description: ''
+          max: null
+          min: null
+          name: formats
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: 0
+          form: form
+          human_description:
+            en_US: Only return the main content of the page excluding headers, navs,
+              footers, etc.
+            ja_JP: Only return the main content of the page excluding headers, navs,
+              footers, etc.
+            pt_BR: Only return the main content of the page excluding headers, navs,
+              footers, etc.
+            zh_Hans: 只返回页面的主要内容，不包括头部、导航栏、尾部等。
+          label:
+            en_US: only Main Content
+            ja_JP: only Main Content
+            pt_BR: only Main Content
+            zh_Hans: 仅抓取主要内容
+          llm_description: ''
+          max: null
+          min: null
+          name: onlyMainContent
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Only include tags, classes and ids from the page in the final
+              output. Use comma separated values. Example: script, .ad, #footer'
+            ja_JP: 'Only include tags, classes and ids from the page in the final
+              output. Use comma separated values. Example: script, .ad, #footer'
+            pt_BR: 'Only include tags, classes and ids from the page in the final
+              output. Use comma separated values. Example: script, .ad, #footer'
+            zh_Hans: '仅在最终输出中包含HTML页面的这些标签，可以通过标签名、类或ID来设定，使用逗号分隔值。示例：script, .ad,
+              #footer'
+          label:
+            en_US: Include Tags
+            ja_JP: Include Tags
+            pt_BR: Include Tags
+            zh_Hans: 仅抓取这些标签
+          llm_description: ''
+          max: null
+          min: null
+          name: includeTags
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Tags, classes and ids to remove from the page. Use comma separated
+              values. Example: script, .ad, #footer
+
+              '
+            ja_JP: 'Tags, classes and ids to remove from the page. Use comma separated
+              values. Example: script, .ad, #footer
+
+              '
+            pt_BR: 'Tags, classes and ids to remove from the page. Use comma separated
+              values. Example: script, .ad, #footer
+
+              '
+            zh_Hans: '要在最终输出中移除HTML页面的这些标签，可以通过标签名、类或ID来设定，使用逗号分隔值。示例：script, .ad,
+              #footer
+
+              '
+          label:
+            en_US: Exclude Tags
+            ja_JP: Exclude Tags
+            pt_BR: Exclude Tags
+            zh_Hans: 要移除这些标签
+          llm_description: ''
+          max: null
+          min: null
+          name: excludeTags
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Headers to send with the request. Can be used to send cookies,
+              user-agent, etc. Example: {"cookies": "testcookies"}'
+            ja_JP: 'Headers to send with the request. Can be used to send cookies,
+              user-agent, etc. Example: {"cookies": "testcookies"}'
+            pt_BR: 'Headers to send with the request. Can be used to send cookies,
+              user-agent, etc. Example: {"cookies": "testcookies"}'
+            zh_Hans: '随请求发送的头部。可以用来发送cookies、用户代理等。示例：{"cookies": "testcookies"}'
+          label:
+            en_US: headers
+            ja_JP: headers
+            pt_BR: headers
+            zh_Hans: 请求头
+          llm_description: ''
+          max: null
+          min: null
+          name: headers
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: 0
+          form: form
+          human_description:
+            en_US: Wait x amount of milliseconds for the page to load to fetch content.
+            ja_JP: Wait x amount of milliseconds for the page to load to fetch content.
+            pt_BR: Wait x amount of milliseconds for the page to load to fetch content.
+            zh_Hans: 等待x毫秒以使页面加载并获取内容。
+          label:
+            en_US: wait For
+            ja_JP: wait For
+            pt_BR: wait For
+            zh_Hans: 等待时间
+          llm_description: ''
+          max: null
+          min: 0
+          name: waitFor
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: 30000
+          form: form
+          human_description:
+            en_US: Timeout in milliseconds for the request.
+            ja_JP: Timeout in milliseconds for the request.
+            pt_BR: Timeout in milliseconds for the request.
+            zh_Hans: 请求的超时时间（以毫秒为单位）。
+          label:
+            en_US: Timeout
+            ja_JP: Timeout
+            pt_BR: Timeout
+            zh_Hans: Timeout
+          llm_description: ''
+          max: null
+          min: 0
+          name: timeout
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: "The schema for the data to be extracted. Example: {\n    \"type\"\
+              : \"object\",\n    \"properties\": {\"company_mission\": {\"type\":\
+              \ \"string\"}},\n    \"required\": [\"company_mission\"]\n}\n"
+            ja_JP: "The schema for the data to be extracted. Example: {\n    \"type\"\
+              : \"object\",\n    \"properties\": {\"company_mission\": {\"type\":\
+              \ \"string\"}},\n    \"required\": [\"company_mission\"]\n}\n"
+            pt_BR: "The schema for the data to be extracted. Example: {\n    \"type\"\
+              : \"object\",\n    \"properties\": {\"company_mission\": {\"type\":\
+              \ \"string\"}},\n    \"required\": [\"company_mission\"]\n}\n"
+            zh_Hans: "使用该结构去提取，示例：{\n     \"type\": \"object\",\n     \"properties\"\
+              : {\"company_mission\": {\"type\": \"string\"}},\n     \"required\"\
+              : [\"company_mission\"]\n }\n"
+          label:
+            en_US: Extractor Schema
+            ja_JP: Extractor Schema
+            pt_BR: Extractor Schema
+            zh_Hans: 提取时的结构
+          llm_description: ''
+          max: null
+          min: null
+          name: schema
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: The system prompt to use for the extraction.
+            ja_JP: The system prompt to use for the extraction.
+            pt_BR: The system prompt to use for the extraction.
+            zh_Hans: 用于提取的系统提示。
+          label:
+            en_US: Extractor System Prompt
+            ja_JP: Extractor System Prompt
+            pt_BR: Extractor System Prompt
+            zh_Hans: 提取时的系统提示词
+          llm_description: ''
+          max: null
+          min: null
+          name: systemPrompt
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: The prompt to use for the extraction without a schema.
+            ja_JP: The prompt to use for the extraction without a schema.
+            pt_BR: The prompt to use for the extraction without a schema.
+            zh_Hans: 用于无schema时提取的提示词
+          label:
+            en_US: Extractor Prompt
+            ja_JP: Extractor Prompt
+            pt_BR: Extractor Prompt
+            zh_Hans: 提取时的提示词
+          llm_description: ''
+          max: null
+          min: null
+          name: prompt
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          excludeTags: ''
+          formats: ''
+          headers: ''
+          includeTags: ''
+          onlyMainContent: ''
+          prompt: ''
+          schema: ''
+          systemPrompt: ''
+          timeout: ''
+          url: ''
+          waitFor: ''
+        provider_id: langgenius/firecrawl/firecrawl
+        provider_name: langgenius/firecrawl/firecrawl
+        provider_type: builtin
+        selected: false
+        title: 单页面抓取
+        tool_configurations:
+          excludeTags:
+            type: mixed
+            value: null
+          formats:
+            type: mixed
+            value: markdown
+          headers:
+            type: mixed
+            value: null
+          includeTags:
+            type: mixed
+            value: null
+          onlyMainContent:
+            type: constant
+            value: true
+          prompt:
+            type: mixed
+            value: null
+          schema:
+            type: mixed
+            value: null
+          systemPrompt:
+            type: mixed
+            value: null
+          timeout:
+            type: constant
+            value: 30000
+          waitFor:
+            type: constant
+            value: 0
+        tool_description: 将任何网址转换为干净的数据。
+        tool_label: 单页面抓取
+        tool_name: scrape
+        tool_node_version: '2'
+        tool_parameters:
+          url:
+            type: mixed
+            value: '{{#1754988760109017549887601100.url#}}'
+        type: tool
+      height: 323
+      id: '1755052822301'
+      parentId: '17549887601090'
+      position:
+        x: 363
+        y: 60
+      positionAbsolute:
+        x: 2391
+        y: 1556.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+      zIndex: 1002
+    - data:
+        code: "\ndef main(arg1: str, arg2: str, url: str, index: float, type: str)\
+          \ -> dict:\n    return {\n        \"result\": f\"{index}. [**{arg1}**]({url}):\
+          \ **{type}**  {arg2}\"\n    }\n"
+        code_language: python3
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '17549887601090'
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行 7
+        type: code
+        variables:
+        - value_selector:
+          - '1754988760109017549887601100'
+          - name
+          value_type: string
+          variable: arg1
+        - value_selector:
+          - '1754988760109017549887601103'
+          - text
+          value_type: string
+          variable: arg2
+        - value_selector:
+          - '1754988760109017549887601100'
+          - url
+          value_type: string
+          variable: url
+        - value_selector:
+          - '17549887601090'
+          - index
+          value_type: number
+          variable: index
+        - value_selector:
+          - '1754988760109017549887601100'
+          - type
+          value_type: string
+          variable: type
+      height: 53
+      id: '1754988760109017549887601102'
+      parentId: '17549887601090'
+      position:
+        x: 60
+        y: 288
+      positionAbsolute:
+        x: 2088
+        y: 1784.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '17549887601090'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Pro/deepseek-ai/DeepSeek-V3
+          provider: langgenius/siliconflow/siliconflow
+        prompt_template:
+        - id: 0f81d7f8-3adc-4997-8a91-955ae2684782
+          role: system
+          text: "```xml\n<instruction>\n根据所给的模型{{#1754988760109017549887601100.name#}}介绍页内容，你的任务是总结一段话来介绍这个模型。这段总结的字数不能超过50字。请确保你的总结既准确又简洁，可以反映出模型的主要功能和特点。在进行总结时，请遵循以下步骤：\n\
+            1. 首先，仔细阅读模型介绍页的内容。\n2. 其次，理解并把握模型的核心功能和特点。\n3. 然后，用简洁明了的语言对模型进行概括。\n\
+            4. 最后，检查你的总结是否准确反映了模型的主要功能和特点，并且字数不超过50字。\n注意：输出结果中不应包含任何XML标签。\n</instruction>\n\
+            \n<example>\n    <input>这是一个基于深度学习的图像识别模型，能够准确识别图像中的对象，并具有高效、快速和稳定的性能。</input>\n\
+            \    <output>深度学习图像识别模型，高效、快速、稳定，精准识别图像中对象。</output>\n</example>\n\n<example>\n\
+            \    <input>这个模型是一个自然语言处理（NLP）模型，可以理解和生成人类语言，适用于聊天机器人、客户服务等场景。</input>\n\
+            \    <output>NLP模型，理解和生成人类语言，适用于聊天机器人和客户服务等。</output>\n</example>\n\n\
+            <example>\n    <input>这是一个预测模型，利用历史数据进行学习，然后预测未来的趋势，适用于股票市场、气候预测等领域。</input>\n\
+            \    <output>预测模型，利用历史数据学习，预测未来趋势，适用于股票市场和气候预测等。</output>\n</example>\n\
+            ```"
+        - id: 809d2f46-9a6c-4001-b519-6f9a8abd188e
+          role: user
+          text: '{{#1755052822301.text#}}'
+        selected: false
+        title: LLM 5
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 89
+      id: '1754988760109017549887601103'
+      parentId: '17549887601090'
+      position:
+        x: 666
+        y: 177
+      positionAbsolute:
+        x: 2694
+        y: 1673.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1754988760109start
+      parentId: '17549887601090'
+      position:
+        x: 70
+        y: 106
+      positionAbsolute:
+        x: 2098
+        y: 1602.5
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        desc: ''
+        selected: false
+        template: '{{ arg1 | join("\n\n")}}'
+        title: 模板转换 (1)
+        type: template-transform
+        variables:
+        - value_selector:
+          - '17549887601090'
+          - output
+          value_type: array[string]
+          variable: arg1
+      height: 53
+      id: '17549893117270'
+      position:
+        x: 3697
+        y: 1605.5
+      positionAbsolute:
+        x: 3697
+        y: 1605.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The webhook URL or key for the Lark bot. You can input either a
+              complete webhook URL or just the webhook key.
+            ja_JP: Larkボットのwebhook URLまたはキー。完全なwebhook URLまたはwebhookキーのみを入力できます。
+            pt_BR: URL ou chave do webhook para o bot do Lark. Você pode inserir a
+              URL completa do webhook ou apenas a chave do webhook.
+            zh_Hans: 飞书机器人的webhook地址或key。您可以输入完整webhook地址或仅webhook的key。
+          label:
+            en_US: Webhook URL/Key
+            ja_JP: Webhook URL/キー
+            pt_BR: URL/Chave do Webhook
+            zh_Hans: Webhook地址/Key
+          llm_description: The webhook URL or key for the Lark bot.
+          max: null
+          min: null
+          name: webhook
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 'The text content to be displayed in the card message. Supports
+              basic markdown: **bold**, *italic*, [link](url), bullet points with
+              -, and @everyone with <at id=all></at>.'
+            ja_JP: カードメッセージに表示するテキスト内容。基本的なmarkdown形式をサポート：**太字**、*斜体*、[リンク](url)、-
+              による箇条書き、<at id=all></at> による全員メンション。
+            pt_BR: 'O conteúdo de texto a ser exibido na mensagem do cartão. Suporta
+              markdown básico: **negrito**, *itálico*, [link](url), marcadores com
+              -, e mencionar todos com <at id=all></at>.'
+            zh_Hans: 要在卡片消息中显示的文本内容。支持基本的 markdown 格式：**粗体**、*斜体*、[链接](url)、以 - 开头的列表，以及使用
+              <at id=all></at> 来@所有人。
+          label:
+            en_US: Card Content
+            ja_JP: カード内容
+            pt_BR: Conteúdo do Cartão
+            zh_Hans: 卡片内容
+          llm_description: The text content that will be displayed in the card message,
+            supports basic markdown formatting including @everyone.
+          max: null
+          min: null
+          name: card_content
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: Optional title for the card message.
+            ja_JP: カードメッセージのオプションタイトル。
+            pt_BR: Título opcional para a mensagem do cartão.
+            zh_Hans: 卡片消息的可选标题。
+          label:
+            en_US: Card Title
+            ja_JP: カードタイトル
+            pt_BR: Título do Cartão
+            zh_Hans: 卡片标题
+          llm_description: Optional title to be displayed at the top of the card.
+          max: null
+          min: null
+          name: title
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: info
+          form: form
+          human_description:
+            en_US: Card message type (info/warning/success/error)
+            ja_JP: カードメッセージタイプ（情報/警告/成功/エラー）
+            pt_BR: Tipo de mensagem de cartão (informação/aviso/sucesso/erro)
+            zh_Hans: 卡片消息类型（信息/警告/成功/错误）
+          label:
+            en_US: Card Type
+            ja_JP: カードタイプ
+            pt_BR: Tipo do Cartão
+            zh_Hans: 卡片类型
+          llm_description: ''
+          max: null
+          min: null
+          name: card_type
+          options:
+          - icon: ''
+            label:
+              en_US: Information
+              ja_JP: 情報
+              pt_BR: Informação
+              zh_Hans: 信息
+            value: info
+          - icon: ''
+            label:
+              en_US: Warning
+              ja_JP: 警告
+              pt_BR: Aviso
+              zh_Hans: 警告
+            value: warning
+          - icon: ''
+            label:
+              en_US: Success
+              ja_JP: 成功
+              pt_BR: Sucesso
+              zh_Hans: 成功
+            value: success
+          - icon: ''
+            label:
+              en_US: Error
+              ja_JP: エラー
+              pt_BR: Erro
+              zh_Hans: 错误
+            value: error
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: 1
+          form: form
+          human_description:
+            en_US: Show message timestamp (optional)
+            ja_JP: メッセージのタイムスタンプを表示（オプション）
+            pt_BR: Mostrar timestamp da mensagem (opcional)
+            zh_Hans: 显示消息时间戳（可选）
+          label:
+            en_US: Show Time
+            ja_JP: 時間を表示
+            pt_BR: Mostrar Tempo
+            zh_Hans: 显示时间
+          llm_description: ''
+          max: null
+          min: null
+          name: show_time
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        params:
+          card_content: ''
+          card_type: ''
+          show_time: ''
+          title: ''
+          webhook: ''
+        provider_id: opsworld30/lark_notify/lark_notify
+        provider_name: opsworld30/lark_notify/lark_notify
+        provider_type: builtin
+        selected: false
+        title: HuggingFace Models
+        tool_configurations:
+          card_type:
+            type: constant
+            value: info
+          show_time:
+            type: constant
+            value: true
+        tool_description: 发送交互式卡片消息到飞书群聊，支持自定义样式。
+        tool_label: 飞书卡片消息
+        tool_name: lark_card
+        tool_node_version: '2'
+        tool_parameters:
+          card_content:
+            type: mixed
+            value: '{{#17549893117270.output#}}'
+          title:
+            type: mixed
+            value: HuggingFace Models
+          webhook:
+            type: mixed
+            value: https://open.feishu.cn/open-apis/bot/v2/hook/2995e149-9152-4309-bae6-5c7e1d803540
+        type: tool
+      height: 115
+      id: '17549893241650'
+      position:
+        x: 4030
+        y: 1605.5
+      positionAbsolute:
+        x: 4030
+        y: 1605.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-ai/DeepSeek-V3
+          provider: langgenius/siliconflow/siliconflow
+        prompt_template:
+        - id: 215d9222-ac4e-46e6-a82b-07e2656bd26d
+          role: system
+          text: '```xml
+
+            <instruction>
+
+            为了完成这个任务，你需要根据用户提供的HuggingFace Spaces trending结果（markdown格式），编制top10 spaces中文简讯。请按照以下步骤操作：
+
+
+            1. 仔细阅读用户提供的HuggingFace Spaces trending结果，理解每一个space的主要内容和特点。
+
+
+            2. 将每一个space的名称、链接和描述翻译成中文。确保翻译准确、流畅，能够准确传达原文的意思。
+
+
+            3. 将翻译后的信息按照以下格式整理：[**名称**](url)：描述。注意，名称和描述之间需要有一个冒号和一个空格。
+
+
+            4. 按照trending的顺序，将top10 spaces的信息整理成一份中文简讯。
+
+
+            5. 最后检查一下你的工作，确保没有遗漏或错误，并且格式正确。
+
+
+            注意：输出结果不应包含任何XML标签。
+
+            </instruction>
+
+
+            <example>
+
+            示例1：
+
+            输入：
+
+            1. [**Space1**](url1): This space is about AI technology.
+
+            2. [**Space2**](url2): This space is about natural language processing.
+
+
+            输出：
+
+            1. [**Space1**](url1)：这个空间是关于人工智能技术的。
+
+            2. [**Space2**](url2)：这个空间是关于自然语言处理的。
+
+
+            </example>
+
+            ```'
+        - id: 6603624a-d529-42d0-847a-926f4c3d72a5
+          role: user
+          text: '{{#17549911961431.text#}}'
+        selected: false
+        title: LLM 4 (1)
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 89
+      id: '17549911961430'
+      position:
+        x: 1362
+        y: 1242.5
+      positionAbsolute:
+        x: 1362
+        y: 1242.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The URL of the website to scrape and extract data from.
+            ja_JP: The URL of the website to scrape and extract data from.
+            pt_BR: The URL of the website to scrape and extract data from.
+            zh_Hans: 要抓取并提取数据的网站URL。
+          label:
+            en_US: URL to scrape
+            ja_JP: URL to scrape
+            pt_BR: URL to scrape
+            zh_Hans: 要抓取的URL
+          llm_description: The URL of the website that needs to be crawled. This is
+            a required parameter.
+          max: null
+          min: null
+          name: url
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Formats to include in the output. Available options: markdown,
+              html, rawHtml, links, screenshot, extract, screenshot@fullPage'
+            ja_JP: 'Formats to include in the output. Available options: markdown,
+              html, rawHtml, links, screenshot, extract, screenshot@fullPage'
+            pt_BR: 'Formats to include in the output. Available options: markdown,
+              html, rawHtml, links, screenshot, extract, screenshot@fullPage'
+            zh_Hans: '输出中应包含的格式。可以填入: markdown, html, rawHtml, links, screenshot,
+              extract, screenshot@fullPage'
+          label:
+            en_US: Formats
+            ja_JP: Formats
+            pt_BR: Formats
+            zh_Hans: 结果的格式
+          llm_description: ''
+          max: null
+          min: null
+          name: formats
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: 0
+          form: form
+          human_description:
+            en_US: Only return the main content of the page excluding headers, navs,
+              footers, etc.
+            ja_JP: Only return the main content of the page excluding headers, navs,
+              footers, etc.
+            pt_BR: Only return the main content of the page excluding headers, navs,
+              footers, etc.
+            zh_Hans: 只返回页面的主要内容，不包括头部、导航栏、尾部等。
+          label:
+            en_US: only Main Content
+            ja_JP: only Main Content
+            pt_BR: only Main Content
+            zh_Hans: 仅抓取主要内容
+          llm_description: ''
+          max: null
+          min: null
+          name: onlyMainContent
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Only include tags, classes and ids from the page in the final
+              output. Use comma separated values. Example: script, .ad, #footer'
+            ja_JP: 'Only include tags, classes and ids from the page in the final
+              output. Use comma separated values. Example: script, .ad, #footer'
+            pt_BR: 'Only include tags, classes and ids from the page in the final
+              output. Use comma separated values. Example: script, .ad, #footer'
+            zh_Hans: '仅在最终输出中包含HTML页面的这些标签，可以通过标签名、类或ID来设定，使用逗号分隔值。示例：script, .ad,
+              #footer'
+          label:
+            en_US: Include Tags
+            ja_JP: Include Tags
+            pt_BR: Include Tags
+            zh_Hans: 仅抓取这些标签
+          llm_description: ''
+          max: null
+          min: null
+          name: includeTags
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Tags, classes and ids to remove from the page. Use comma separated
+              values. Example: script, .ad, #footer
+
+              '
+            ja_JP: 'Tags, classes and ids to remove from the page. Use comma separated
+              values. Example: script, .ad, #footer
+
+              '
+            pt_BR: 'Tags, classes and ids to remove from the page. Use comma separated
+              values. Example: script, .ad, #footer
+
+              '
+            zh_Hans: '要在最终输出中移除HTML页面的这些标签，可以通过标签名、类或ID来设定，使用逗号分隔值。示例：script, .ad,
+              #footer
+
+              '
+          label:
+            en_US: Exclude Tags
+            ja_JP: Exclude Tags
+            pt_BR: Exclude Tags
+            zh_Hans: 要移除这些标签
+          llm_description: ''
+          max: null
+          min: null
+          name: excludeTags
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: 'Headers to send with the request. Can be used to send cookies,
+              user-agent, etc. Example: {"cookies": "testcookies"}'
+            ja_JP: 'Headers to send with the request. Can be used to send cookies,
+              user-agent, etc. Example: {"cookies": "testcookies"}'
+            pt_BR: 'Headers to send with the request. Can be used to send cookies,
+              user-agent, etc. Example: {"cookies": "testcookies"}'
+            zh_Hans: '随请求发送的头部。可以用来发送cookies、用户代理等。示例：{"cookies": "testcookies"}'
+          label:
+            en_US: headers
+            ja_JP: headers
+            pt_BR: headers
+            zh_Hans: 请求头
+          llm_description: ''
+          max: null
+          min: null
+          name: headers
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: 0
+          form: form
+          human_description:
+            en_US: Wait x amount of milliseconds for the page to load to fetch content.
+            ja_JP: Wait x amount of milliseconds for the page to load to fetch content.
+            pt_BR: Wait x amount of milliseconds for the page to load to fetch content.
+            zh_Hans: 等待x毫秒以使页面加载并获取内容。
+          label:
+            en_US: wait For
+            ja_JP: wait For
+            pt_BR: wait For
+            zh_Hans: 等待时间
+          llm_description: ''
+          max: null
+          min: 0
+          name: waitFor
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: 30000
+          form: form
+          human_description:
+            en_US: Timeout in milliseconds for the request.
+            ja_JP: Timeout in milliseconds for the request.
+            pt_BR: Timeout in milliseconds for the request.
+            zh_Hans: 请求的超时时间（以毫秒为单位）。
+          label:
+            en_US: Timeout
+            ja_JP: Timeout
+            pt_BR: Timeout
+            zh_Hans: Timeout
+          llm_description: ''
+          max: null
+          min: 0
+          name: timeout
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: "The schema for the data to be extracted. Example: {\n    \"type\"\
+              : \"object\",\n    \"properties\": {\"company_mission\": {\"type\":\
+              \ \"string\"}},\n    \"required\": [\"company_mission\"]\n}\n"
+            ja_JP: "The schema for the data to be extracted. Example: {\n    \"type\"\
+              : \"object\",\n    \"properties\": {\"company_mission\": {\"type\":\
+              \ \"string\"}},\n    \"required\": [\"company_mission\"]\n}\n"
+            pt_BR: "The schema for the data to be extracted. Example: {\n    \"type\"\
+              : \"object\",\n    \"properties\": {\"company_mission\": {\"type\":\
+              \ \"string\"}},\n    \"required\": [\"company_mission\"]\n}\n"
+            zh_Hans: "使用该结构去提取，示例：{\n     \"type\": \"object\",\n     \"properties\"\
+              : {\"company_mission\": {\"type\": \"string\"}},\n     \"required\"\
+              : [\"company_mission\"]\n }\n"
+          label:
+            en_US: Extractor Schema
+            ja_JP: Extractor Schema
+            pt_BR: Extractor Schema
+            zh_Hans: 提取时的结构
+          llm_description: ''
+          max: null
+          min: null
+          name: schema
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: The system prompt to use for the extraction.
+            ja_JP: The system prompt to use for the extraction.
+            pt_BR: The system prompt to use for the extraction.
+            zh_Hans: 用于提取的系统提示。
+          label:
+            en_US: Extractor System Prompt
+            ja_JP: Extractor System Prompt
+            pt_BR: Extractor System Prompt
+            zh_Hans: 提取时的系统提示词
+          llm_description: ''
+          max: null
+          min: null
+          name: systemPrompt
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: The prompt to use for the extraction without a schema.
+            ja_JP: The prompt to use for the extraction without a schema.
+            pt_BR: The prompt to use for the extraction without a schema.
+            zh_Hans: 用于无schema时提取的提示词
+          label:
+            en_US: Extractor Prompt
+            ja_JP: Extractor Prompt
+            pt_BR: Extractor Prompt
+            zh_Hans: 提取时的提示词
+          llm_description: ''
+          max: null
+          min: null
+          name: prompt
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          excludeTags: ''
+          formats: ''
+          headers: ''
+          includeTags: ''
+          onlyMainContent: ''
+          prompt: ''
+          schema: ''
+          systemPrompt: ''
+          timeout: ''
+          url: ''
+          waitFor: ''
+        provider_id: langgenius/firecrawl/firecrawl
+        provider_name: langgenius/firecrawl/firecrawl
+        provider_type: builtin
+        selected: false
+        title: huggingface spaces
+        tool_configurations:
+          excludeTags:
+            type: mixed
+            value: null
+          formats:
+            type: mixed
+            value: markdown
+          headers:
+            type: mixed
+            value: null
+          includeTags:
+            type: mixed
+            value: article
+          onlyMainContent:
+            type: constant
+            value: true
+          prompt:
+            type: mixed
+            value: ''
+          schema:
+            type: mixed
+            value: ''
+          systemPrompt:
+            type: mixed
+            value: ''
+          timeout:
+            type: constant
+            value: 30000
+          waitFor:
+            type: constant
+            value: 0
+        tool_description: 将任何网址转换为干净的数据。
+        tool_label: 单页面抓取
+        tool_name: scrape
+        tool_node_version: '2'
+        tool_parameters:
+          url:
+            type: mixed
+            value: https://huggingface.co/spaces?sort=trending
+        type: tool
+      height: 323
+      id: '17549911961431'
+      position:
+        x: 1029
+        y: 1242.5
+      positionAbsolute:
+        x: 1029
+        y: 1242.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The webhook URL or key for the Lark bot. You can input either a
+              complete webhook URL or just the webhook key.
+            ja_JP: Larkボットのwebhook URLまたはキー。完全なwebhook URLまたはwebhookキーのみを入力できます。
+            pt_BR: URL ou chave do webhook para o bot do Lark. Você pode inserir a
+              URL completa do webhook ou apenas a chave do webhook.
+            zh_Hans: 飞书机器人的webhook地址或key。您可以输入完整webhook地址或仅webhook的key。
+          label:
+            en_US: Webhook URL/Key
+            ja_JP: Webhook URL/キー
+            pt_BR: URL/Chave do Webhook
+            zh_Hans: Webhook地址/Key
+          llm_description: The webhook URL or key for the Lark bot.
+          max: null
+          min: null
+          name: webhook
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 'The text content to be displayed in the card message. Supports
+              basic markdown: **bold**, *italic*, [link](url), bullet points with
+              -, and @everyone with <at id=all></at>.'
+            ja_JP: カードメッセージに表示するテキスト内容。基本的なmarkdown形式をサポート：**太字**、*斜体*、[リンク](url)、-
+              による箇条書き、<at id=all></at> による全員メンション。
+            pt_BR: 'O conteúdo de texto a ser exibido na mensagem do cartão. Suporta
+              markdown básico: **negrito**, *itálico*, [link](url), marcadores com
+              -, e mencionar todos com <at id=all></at>.'
+            zh_Hans: 要在卡片消息中显示的文本内容。支持基本的 markdown 格式：**粗体**、*斜体*、[链接](url)、以 - 开头的列表，以及使用
+              <at id=all></at> 来@所有人。
+          label:
+            en_US: Card Content
+            ja_JP: カード内容
+            pt_BR: Conteúdo do Cartão
+            zh_Hans: 卡片内容
+          llm_description: The text content that will be displayed in the card message,
+            supports basic markdown formatting including @everyone.
+          max: null
+          min: null
+          name: card_content
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: Optional title for the card message.
+            ja_JP: カードメッセージのオプションタイトル。
+            pt_BR: Título opcional para a mensagem do cartão.
+            zh_Hans: 卡片消息的可选标题。
+          label:
+            en_US: Card Title
+            ja_JP: カードタイトル
+            pt_BR: Título do Cartão
+            zh_Hans: 卡片标题
+          llm_description: Optional title to be displayed at the top of the card.
+          max: null
+          min: null
+          name: title
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: info
+          form: form
+          human_description:
+            en_US: Card message type (info/warning/success/error)
+            ja_JP: カードメッセージタイプ（情報/警告/成功/エラー）
+            pt_BR: Tipo de mensagem de cartão (informação/aviso/sucesso/erro)
+            zh_Hans: 卡片消息类型（信息/警告/成功/错误）
+          label:
+            en_US: Card Type
+            ja_JP: カードタイプ
+            pt_BR: Tipo do Cartão
+            zh_Hans: 卡片类型
+          llm_description: ''
+          max: null
+          min: null
+          name: card_type
+          options:
+          - icon: ''
+            label:
+              en_US: Information
+              ja_JP: 情報
+              pt_BR: Informação
+              zh_Hans: 信息
+            value: info
+          - icon: ''
+            label:
+              en_US: Warning
+              ja_JP: 警告
+              pt_BR: Aviso
+              zh_Hans: 警告
+            value: warning
+          - icon: ''
+            label:
+              en_US: Success
+              ja_JP: 成功
+              pt_BR: Sucesso
+              zh_Hans: 成功
+            value: success
+          - icon: ''
+            label:
+              en_US: Error
+              ja_JP: エラー
+              pt_BR: Erro
+              zh_Hans: 错误
+            value: error
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: 1
+          form: form
+          human_description:
+            en_US: Show message timestamp (optional)
+            ja_JP: メッセージのタイムスタンプを表示（オプション）
+            pt_BR: Mostrar timestamp da mensagem (opcional)
+            zh_Hans: 显示消息时间戳（可选）
+          label:
+            en_US: Show Time
+            ja_JP: 時間を表示
+            pt_BR: Mostrar Tempo
+            zh_Hans: 显示时间
+          llm_description: ''
+          max: null
+          min: null
+          name: show_time
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        params:
+          card_content: ''
+          card_type: ''
+          show_time: ''
+          title: ''
+          webhook: ''
+        provider_id: opsworld30/lark_notify/lark_notify
+        provider_name: opsworld30/lark_notify/lark_notify
+        provider_type: builtin
+        selected: false
+        title: 飞书卡片消息 (3)
+        tool_configurations:
+          card_type:
+            type: constant
+            value: info
+          show_time:
+            type: constant
+            value: true
+        tool_description: 发送交互式卡片消息到飞书群聊，支持自定义样式。
+        tool_label: 飞书卡片消息
+        tool_name: lark_card
+        tool_node_version: '2'
+        tool_parameters:
+          card_content:
+            type: mixed
+            value: '{{#17549911961430.text#}}'
+          title:
+            type: mixed
+            value: HuggingFace Spaces
+          webhook:
+            type: mixed
+            value: https://open.feishu.cn/open-apis/bot/v2/hook/2995e149-9152-4309-bae6-5c7e1d803540
+        type: tool
+      height: 115
+      id: '17549920999540'
+      position:
+        x: 1695
+        y: 1211.5
+      positionAbsolute:
+        x: 1695
+        y: 1211.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        code: "import json\nimport datetime\ndef main(arg1: list[dict]) -> dict:\n\
+          \    rss = arg1[0][\"entries\"]\n    result = []\n    for rs in rss:\n \
+          \       if datetime.datetime.now() - datetime.datetime.strptime(rs[\"published\"\
+          ], \"%Y-%m-%d %H:%M:%S\") < datetime.timedelta(days=2):\n            result.append(rs)\n\
+          \    return {\n        \"result\": result\n    }\n"
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: array[object]
+        selected: false
+        title: 代码执行 8
+        type: code
+        variables:
+        - value_selector:
+          - '1754907888977'
+          - json
+          value_type: array[object]
+          variable: arg1
+      height: 53
+      id: '1754992255415'
+      position:
+        x: 1362
+        y: 638.5
+      positionAbsolute:
+        x: 1362
+        y: 638.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: empty
+            id: beface29-fccc-4ce6-ad1f-fdd9428c04ba
+            value: ''
+            varType: array[object]
+            variable_selector:
+            - '1754992255415'
+            - result
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        selected: false
+        title: 条件分支
+        type: if-else
+      height: 125
+      id: '1755047636509'
+      position:
+        x: 1695
+        y: 584.5
+      positionAbsolute:
+        x: 1695
+        y: 584.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: ''
+        outputs: []
+        selected: false
+        title: 结束 2
+        type: end
+      height: 53
+      id: '1755047655320'
+      position:
+        x: 4696
+        y: 620.5
+      positionAbsolute:
+        x: 4696
+        y: 620.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        code: "\ndef main(arg1: list[dict]) -> dict:\n    result = []\n    for i,\
+          \ rs in enumerate(arg1):\n        title = rs[\"title\"]\n        link =\
+          \ rs[\"link\"]\n        content = rs[\"content\"]\n        result.append(\n\
+          \            f\"{i}. [{title}]({link}): {content}\"\n        )\n    return\
+          \ {\n        \"result\": \"\\n\".join(result)\n    }\n"
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行 9
+        type: code
+        variables:
+        - value_selector:
+          - '1754992255415'
+          - result
+          value_type: array[object]
+          variable: arg1
+      height: 53
+      id: '1755047697268'
+      position:
+        x: 4030
+        y: 651.5
+      positionAbsolute:
+        x: 4030
+        y: 651.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The webhook URL or key for the Lark bot. You can input either a
+              complete webhook URL or just the webhook key.
+            ja_JP: Larkボットのwebhook URLまたはキー。完全なwebhook URLまたはwebhookキーのみを入力できます。
+            pt_BR: URL ou chave do webhook para o bot do Lark. Você pode inserir a
+              URL completa do webhook ou apenas a chave do webhook.
+            zh_Hans: 飞书机器人的webhook地址或key。您可以输入完整webhook地址或仅webhook的key。
+          label:
+            en_US: Webhook URL/Key
+            ja_JP: Webhook URL/キー
+            pt_BR: URL/Chave do Webhook
+            zh_Hans: Webhook地址/Key
+          llm_description: The webhook URL or key for the Lark bot.
+          max: null
+          min: null
+          name: webhook
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 'The text content to be displayed in the card message. Supports
+              basic markdown: **bold**, *italic*, [link](url), bullet points with
+              -, and @everyone with <at id=all></at>.'
+            ja_JP: カードメッセージに表示するテキスト内容。基本的なmarkdown形式をサポート：**太字**、*斜体*、[リンク](url)、-
+              による箇条書き、<at id=all></at> による全員メンション。
+            pt_BR: 'O conteúdo de texto a ser exibido na mensagem do cartão. Suporta
+              markdown básico: **negrito**, *itálico*, [link](url), marcadores com
+              -, e mencionar todos com <at id=all></at>.'
+            zh_Hans: 要在卡片消息中显示的文本内容。支持基本的 markdown 格式：**粗体**、*斜体*、[链接](url)、以 - 开头的列表，以及使用
+              <at id=all></at> 来@所有人。
+          label:
+            en_US: Card Content
+            ja_JP: カード内容
+            pt_BR: Conteúdo do Cartão
+            zh_Hans: 卡片内容
+          llm_description: The text content that will be displayed in the card message,
+            supports basic markdown formatting including @everyone.
+          max: null
+          min: null
+          name: card_content
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: Optional title for the card message.
+            ja_JP: カードメッセージのオプションタイトル。
+            pt_BR: Título opcional para a mensagem do cartão.
+            zh_Hans: 卡片消息的可选标题。
+          label:
+            en_US: Card Title
+            ja_JP: カードタイトル
+            pt_BR: Título do Cartão
+            zh_Hans: 卡片标题
+          llm_description: Optional title to be displayed at the top of the card.
+          max: null
+          min: null
+          name: title
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: info
+          form: form
+          human_description:
+            en_US: Card message type (info/warning/success/error)
+            ja_JP: カードメッセージタイプ（情報/警告/成功/エラー）
+            pt_BR: Tipo de mensagem de cartão (informação/aviso/sucesso/erro)
+            zh_Hans: 卡片消息类型（信息/警告/成功/错误）
+          label:
+            en_US: Card Type
+            ja_JP: カードタイプ
+            pt_BR: Tipo do Cartão
+            zh_Hans: 卡片类型
+          llm_description: ''
+          max: null
+          min: null
+          name: card_type
+          options:
+          - icon: ''
+            label:
+              en_US: Information
+              ja_JP: 情報
+              pt_BR: Informação
+              zh_Hans: 信息
+            value: info
+          - icon: ''
+            label:
+              en_US: Warning
+              ja_JP: 警告
+              pt_BR: Aviso
+              zh_Hans: 警告
+            value: warning
+          - icon: ''
+            label:
+              en_US: Success
+              ja_JP: 成功
+              pt_BR: Sucesso
+              zh_Hans: 成功
+            value: success
+          - icon: ''
+            label:
+              en_US: Error
+              ja_JP: エラー
+              pt_BR: Erro
+              zh_Hans: 错误
+            value: error
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: 1
+          form: form
+          human_description:
+            en_US: Show message timestamp (optional)
+            ja_JP: メッセージのタイムスタンプを表示（オプション）
+            pt_BR: Mostrar timestamp da mensagem (opcional)
+            zh_Hans: 显示消息时间戳（可选）
+          label:
+            en_US: Show Time
+            ja_JP: 時間を表示
+            pt_BR: Mostrar Tempo
+            zh_Hans: 显示时间
+          llm_description: ''
+          max: null
+          min: null
+          name: show_time
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        params:
+          card_content: ''
+          card_type: ''
+          show_time: ''
+          title: ''
+          webhook: ''
+        provider_id: opsworld30/lark_notify/lark_notify
+        provider_name: opsworld30/lark_notify/lark_notify
+        provider_type: builtin
+        selected: false
+        title: HuggingFace Blog
+        tool_configurations:
+          card_type:
+            type: constant
+            value: info
+          show_time:
+            type: constant
+            value: true
+        tool_description: 发送交互式卡片消息到飞书群聊，支持自定义样式。
+        tool_label: 飞书卡片消息
+        tool_name: lark_card
+        tool_node_version: '2'
+        tool_parameters:
+          card_content:
+            type: mixed
+            value: '{{#1755047697268.result#}}'
+          title:
+            type: mixed
+            value: HuggingFace Blog
+          webhook:
+            type: mixed
+            value: https://open.feishu.cn/open-apis/bot/v2/hook/2995e149-9152-4309-bae6-5c7e1d803540
+        type: tool
+      height: 115
+      id: '1755048196883'
+      position:
+        x: 4363
+        y: 589.5
+      positionAbsolute:
+        x: 4363
+        y: 589.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        code: "import json\nimport datetime\ndef main(arg1: list[dict]) -> dict:\n\
+          \    rss = arg1[0][\"entries\"]\n    result = []\n    for rs in rss:\n \
+          \       if datetime.datetime.now() - datetime.datetime.strptime(rs[\"published\"\
+          ], \"%Y-%m-%d %H:%M:%S\") < datetime.timedelta(days=2):\n            result.append(rs)\n\
+          \    return {\n        \"result\": result\n    }\n"
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: array[object]
+        selected: false
+        title: 代码执行 8 (1)
+        type: code
+        variables:
+        - value_selector:
+          - '1754907918686'
+          - json
+          value_type: array[object]
+          variable: arg1
+      height: 53
+      id: '17550483921350'
+      position:
+        x: 1362
+        y: 1915
+      positionAbsolute:
+        x: 1362
+        y: 1915
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: empty
+            id: beface29-fccc-4ce6-ad1f-fdd9428c04ba
+            value: ''
+            varType: array[object]
+            variable_selector:
+            - '17550483921350'
+            - result
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        selected: false
+        title: 条件分支 (1)
+        type: if-else
+      height: 125
+      id: '17550484145400'
+      position:
+        x: 1695
+        y: 1861
+      positionAbsolute:
+        x: 1695
+        y: 1861
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        code: "\ndef main(arg1: list[dict]) -> dict:\n    result = []\n    for i,\
+          \ rs in enumerate(arg1):\n        title = rs[\"title\"]\n        link =\
+          \ rs[\"link\"]\n        content = rs[\"content\"]\n        result.append(\n\
+          \            f\"{i}. [{title}]({link}): {content}\"\n        )\n    return\
+          \ {\n        \"result\": \"\\n\".join(result)\n    }\n"
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行 9 (1)
+        type: code
+        variables:
+        - value_selector:
+          - '17550483921350'
+          - result
+          value_type: array[object]
+          variable: arg1
+      height: 53
+      id: '17550484371690'
+      position:
+        x: 4030
+        y: 1928
+      positionAbsolute:
+        x: 4030
+        y: 1928
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The webhook URL or key for the Lark bot. You can input either a
+              complete webhook URL or just the webhook key.
+            ja_JP: Larkボットのwebhook URLまたはキー。完全なwebhook URLまたはwebhookキーのみを入力できます。
+            pt_BR: URL ou chave do webhook para o bot do Lark. Você pode inserir a
+              URL completa do webhook ou apenas a chave do webhook.
+            zh_Hans: 飞书机器人的webhook地址或key。您可以输入完整webhook地址或仅webhook的key。
+          label:
+            en_US: Webhook URL/Key
+            ja_JP: Webhook URL/キー
+            pt_BR: URL/Chave do Webhook
+            zh_Hans: Webhook地址/Key
+          llm_description: The webhook URL or key for the Lark bot.
+          max: null
+          min: null
+          name: webhook
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 'The text content to be displayed in the card message. Supports
+              basic markdown: **bold**, *italic*, [link](url), bullet points with
+              -, and @everyone with <at id=all></at>.'
+            ja_JP: カードメッセージに表示するテキスト内容。基本的なmarkdown形式をサポート：**太字**、*斜体*、[リンク](url)、-
+              による箇条書き、<at id=all></at> による全員メンション。
+            pt_BR: 'O conteúdo de texto a ser exibido na mensagem do cartão. Suporta
+              markdown básico: **negrito**, *itálico*, [link](url), marcadores com
+              -, e mencionar todos com <at id=all></at>.'
+            zh_Hans: 要在卡片消息中显示的文本内容。支持基本的 markdown 格式：**粗体**、*斜体*、[链接](url)、以 - 开头的列表，以及使用
+              <at id=all></at> 来@所有人。
+          label:
+            en_US: Card Content
+            ja_JP: カード内容
+            pt_BR: Conteúdo do Cartão
+            zh_Hans: 卡片内容
+          llm_description: The text content that will be displayed in the card message,
+            supports basic markdown formatting including @everyone.
+          max: null
+          min: null
+          name: card_content
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: Optional title for the card message.
+            ja_JP: カードメッセージのオプションタイトル。
+            pt_BR: Título opcional para a mensagem do cartão.
+            zh_Hans: 卡片消息的可选标题。
+          label:
+            en_US: Card Title
+            ja_JP: カードタイトル
+            pt_BR: Título do Cartão
+            zh_Hans: 卡片标题
+          llm_description: Optional title to be displayed at the top of the card.
+          max: null
+          min: null
+          name: title
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: info
+          form: form
+          human_description:
+            en_US: Card message type (info/warning/success/error)
+            ja_JP: カードメッセージタイプ（情報/警告/成功/エラー）
+            pt_BR: Tipo de mensagem de cartão (informação/aviso/sucesso/erro)
+            zh_Hans: 卡片消息类型（信息/警告/成功/错误）
+          label:
+            en_US: Card Type
+            ja_JP: カードタイプ
+            pt_BR: Tipo do Cartão
+            zh_Hans: 卡片类型
+          llm_description: ''
+          max: null
+          min: null
+          name: card_type
+          options:
+          - icon: ''
+            label:
+              en_US: Information
+              ja_JP: 情報
+              pt_BR: Informação
+              zh_Hans: 信息
+            value: info
+          - icon: ''
+            label:
+              en_US: Warning
+              ja_JP: 警告
+              pt_BR: Aviso
+              zh_Hans: 警告
+            value: warning
+          - icon: ''
+            label:
+              en_US: Success
+              ja_JP: 成功
+              pt_BR: Sucesso
+              zh_Hans: 成功
+            value: success
+          - icon: ''
+            label:
+              en_US: Error
+              ja_JP: エラー
+              pt_BR: Erro
+              zh_Hans: 错误
+            value: error
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: 1
+          form: form
+          human_description:
+            en_US: Show message timestamp (optional)
+            ja_JP: メッセージのタイムスタンプを表示（オプション）
+            pt_BR: Mostrar timestamp da mensagem (opcional)
+            zh_Hans: 显示消息时间戳（可选）
+          label:
+            en_US: Show Time
+            ja_JP: 時間を表示
+            pt_BR: Mostrar Tempo
+            zh_Hans: 显示时间
+          llm_description: ''
+          max: null
+          min: null
+          name: show_time
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        params:
+          card_content: ''
+          card_type: ''
+          show_time: ''
+          title: ''
+          webhook: ''
+        provider_id: opsworld30/lark_notify/lark_notify
+        provider_name: opsworld30/lark_notify/lark_notify
+        provider_type: builtin
+        selected: false
+        title: HuggingFace Paper
+        tool_configurations:
+          card_type:
+            type: constant
+            value: info
+          show_time:
+            type: constant
+            value: true
+        tool_description: 发送交互式卡片消息到飞书群聊，支持自定义样式。
+        tool_label: 飞书卡片消息
+        tool_name: lark_card
+        tool_node_version: '2'
+        tool_parameters:
+          card_content:
+            type: mixed
+            value: '{{#1755049190524.text#}}'
+          title:
+            type: mixed
+            value: HuggingFace Paper
+          webhook:
+            type: mixed
+            value: https://open.feishu.cn/open-apis/bot/v2/hook/2995e149-9152-4309-bae6-5c7e1d803540
+        type: tool
+      height: 115
+      id: '17550484536700'
+      position:
+        x: 4696
+        y: 1866
+      positionAbsolute:
+        x: 4696
+        y: 1866
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: ''
+        outputs: []
+        selected: false
+        title: 结束 3
+        type: end
+      height: 53
+      id: '1755048470358'
+      position:
+        x: 5029
+        y: 1897
+      positionAbsolute:
+        x: 5029
+        y: 1897
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-ai/DeepSeek-V3
+          provider: langgenius/siliconflow/siliconflow
+        prompt_template:
+        - role: system
+          text: '```xml
+
+            <instruction>
+
+            根据用户简讯的内容进行翻译。请确保在翻译过程中，保持原始的格式和标题不变。翻译完成后的输出应以以下格式呈现：
+
+            1. [标题](url): 内容
+
+
+            在进行翻译时，请注意以下几点：
+
+            - 确保翻译的准确性，尽可能地保持原文的含义和语境。
+
+            - 在保持原始格式的同时，也要注意语言的流畅性，使得阅读者能够理解和接受。
+
+            - 输出结果中不应包含任何XML标签。
+
+
+            </instruction>
+
+
+            <example>
+
+            例如，以下是一些输入和输出的示例：
+
+
+            输入：1. [The latest news](http://news.com): The company has just released
+            its new product.
+
+            输出：1. [最新消息](http://news.com): 该公司刚刚发布了其新产品。
+
+
+            输入：2. [Travel tips](http://travel.com): Don''t forget to pack your essentials.
+
+            输出：2. [旅行提示](http://travel.com): 不要忘记打包你的必需品。
+
+
+            输入：3. [Health advice](http://health.com): Regular exercise is beneficial
+            for your health.
+
+            输出：3. [健康建议](http://health.com): 定期运动对您的健康有益。
+
+
+            以上例子仅供参考，实际操作时请根据具体情况进行调整。
+
+            </example>
+
+            ```
+
+            '
+        - role: user
+          text: '{{#17550484371690.result#}}'
+        selected: false
+        title: LLM 7
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 89
+      id: '1755049190524'
+      position:
+        x: 4363
+        y: 1879
+      positionAbsolute:
+        x: 4363
+        y: 1879
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: ''
+        outputs: []
+        selected: false
+        title: 结束 4
+        type: end
+      height: 53
+      id: '1755054587446'
+      position:
+        x: 2696
+        y: 965.5
+      positionAbsolute:
+        x: 2696
+        y: 965.5
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: ''
+        outputs: []
+        selected: false
+        title: 结束 5
+        type: end
+      height: 53
+      id: '1755054595068'
+      position:
+        x: 4363
+        y: 1605.5
+      positionAbsolute:
+        x: 4363
+        y: 1605.5
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: ''
+        outputs: []
+        selected: false
+        title: 结束 6
+        type: end
+      height: 53
+      id: '1755054603014'
+      position:
+        x: 2696
+        y: 1328.5
+      positionAbsolute:
+        x: 2696
+        y: 1328.5
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    viewport:
+      x: -226.20681057850004
+      y: 41.685015308808545
+      zoom: 0.37892914162759994
